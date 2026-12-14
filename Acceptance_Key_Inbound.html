@@ -1,0 +1,1492 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acceptance Key · 入库交互演示</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#152e41;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}button,select{font:inherit;cursor:pointer;color:inherit;border:1px solid #cad6de;background:white;border-radius:8px;padding:8px 14px}button:hover:not(:disabled),select:hover{border-color:#008378;background:#eafff9;color:#005951}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #edaa38}button:disabled,select:disabled{cursor:default;opacity:.5}main,header>div{width:min(1380px,94%);margin:auto}header{background:#112f42;color:#f8fcff}header>div,.flex,.bar,.between{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header>div,.between{justify-content:space-between}header>div{height:58px}header b{letter-spacing:1.2px}header small{color:#9ce5d7;font-weight:600;letter-spacing:1.4px}header button{background:transparent;color:#fff;border-color:#63808e;padding:5px 14px}h1{letter-spacing:-.8px;margin:20px 0 2px;font-size:clamp(23px,2.3vw,34px)}p{margin:3px 0 10px}.muted,small,label,.intro{color:#526979}.choices,.systems,.double,.meters{display:grid;gap:12px;min-width:0}.choices{grid-template-columns:repeat(4,1fr);margin:17px 0}.choice{text-align:left;padding:15px 16px;background:#fff;display:flex;flex-direction:column;gap:5px;border:1px solid #d6e0e5;border-radius:12px;min-width:0}.choice b{font-size:17px}.choice span{font-size:13px;color:#546b78}.choice i{font:600 12px Consolas,monospace;color:#26736e;letter-spacing:.5px}.choice[aria-pressed=true]{background:#103d48;border-color:#103d48;color:white}.choice[aria-pressed=true] span{color:#e3f3f5}.choice[aria-pressed=true] i{color:#9af0d6}.panel,article,details{background:white;border:1px solid #dce4e9;border-radius:12px;padding:16px 18px;margin:12px 0}label{display:flex;align-items:center;gap:8px;font-size:13px}select{font-size:14px;color:#16364a;font-weight:600}.bar{gap:12px}.bar button{margin-left:auto}.sub{font-size:13px;color:#536b7b;margin-top:10px}.rail{display:flex;gap:6px;margin:15px 0 10px}.rail button{flex:1;padding:4px 0;border:0;border-top:4px solid #d7e2e7;border-radius:0;font-size:12px;color:#657785}.rail .past{border-color:#65b3a6}.rail .current{color:#006d61;border-color:#007c6c;font-weight:bold;background:#e8f8f3}.headline{font-size:19px;font-weight:700}.caption{margin-top:6px;color:#3c586a}.primary{background:#007667;color:white;font-weight:bold;border-color:#007667}.step{background:#e9f1f4;color:#194a61;font:600 13px Consolas;padding:5px 9px;border-radius:6px}.systems{grid-template-columns:1.1fr .91fr 1.1fr}.double,.meters{grid-template-columns:1fr 1fr}.unit,article{min-width:0}.systems article{margin:0;border-top:4px solid #3068ae}.systems article:nth-child(2){border-color:#7c8da0}.systems article:last-child{border-color:#078577}h3{margin:0 0 7px;font-size:16px}.pill{display:inline-block;background:#ecf2f6;color:#3e5b72;border-radius:6px;font:600 12px/1.6 Consolas,monospace;padding:3px 8px}.ok{background:#dff5e9;color:#026249}.warning{background:#fff0d8;color:#904200}.qty{font-size:28px;font-weight:650;letter-spacing:-1px}.qty small{font-size:13px;letter-spacing:0}.key,code,pre{font-family:Consolas,"Courier New",monospace;overflow-wrap:anywhere}.key{background:#eef5f7;padding:6px 9px;border-radius:5px;font-weight:600;margin:5px 0;color:#12566b;font-size:14px}.flow{font-size:16px;font-weight:600;text-align:center;margin:12px 0;color:#006e64}.tip{background:#e5f4f1;color:#0a5b53;border-radius:6px;padding:9px 12px;margin-top:10px}.tip.warn{color:#824305;background:#fff2d9}.row{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid #edf1f3}.row>span{color:#5b7283}.row b{font-weight:600;overflow-wrap:anywhere;text-align:right}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 10px;text-align:left;border-bottom:1px solid #dee7ed}th{background:#eff4f7;white-space:nowrap}summary{cursor:pointer;font-weight:650}pre{white-space:pre-wrap;color:#c7eee6;background:#123349;padding:15px;border-radius:8px;max-height:395px;overflow:auto;font-size:13px}.double article{margin:0}.double article h3{border-bottom:1px solid #d8e5ea;padding-bottom:8px}.double .panel{margin-top:8px}#manual{max-width:1060px;margin:20px auto 80px;font-size:15px}#manual h2{border-top:1px solid #d2dfe4;padding-top:20px;margin-top:30px}#manual td{min-width:120px;overflow-wrap:anywhere}#manual p{overflow-wrap:anywhere}#manual li{margin:9px 0}#manual code{color:#00695d;background:#e6f4f2}#manual pre code{color:inherit;background:transparent}footer{padding:12px 0 36px;color:#576e7b;font-size:12px}#back{position:sticky;top:10px;z-index:3}.smallbtn{font-size:13px;padding:4px 10px}button[aria-pressed=true].smallbtn{background:#d8eeea} [hidden]{display:none!important}
+@media(max-width:980px){.choices{grid-template-columns:1fr 1fr}.systems,.double{grid-template-columns:1fr}.bar button{margin-left:0}.rail{gap:3px}.panel,article{padding:13px}.choice b{font-size:15px}.choice{padding:11px}header small{display:none}.headline{font-size:17px}.controls{gap:6px}.controls button{padding:7px 9px}.rail button{font-size:11px}}
+@media(max-width:560px){.choices{gap:6px}.choice span{font-size:12px}.choice i{font-size:10px}.bar label{width:100%;justify-content:space-between}.bar select{width:74%}.intro{font-size:13px}.row{font-size:13px}.flex{gap:5px}header b{font-size:12px}#manual{padding:10px}.rail button{min-width:0}.choice b{line-height:1.3}}
+@media print{header,#back,.controls,.bar,.rail,button{display:none}body{background:white}#manual,.panel{border:0;padding:0}table{font-size:11px}tr,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}pre{max-height:none;overflow:visible}}
+.choice[aria-pressed=true]:hover:not(:disabled){background:#103d48;border-color:#103d48;color:white}.choice:hover:not(:disabled) span{color:#284751}.choice[aria-pressed=true]:hover:not(:disabled) span{color:#e3f3f5}.choice[aria-pressed=true]:hover:not(:disabled) i{color:#9af0d6}.rail .current{outline:1px solid #56b9a6}button:disabled,select:disabled{opacity:.75}
+.double .systems{grid-template-columns:1fr 1fr}.double .systems article:nth-child(2){grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;align-items:center}.double .systems .tip{grid-column:1/-1;margin:0}.double .systems .flow{margin:0}.double .row{font-size:12px}.double .key{font-size:12px}.double article{padding:12px}.pill.warning{background:#ffebd4;color:#973d00}@media(max-width:600px){.double .systems,.double .systems article:nth-child(2){display:block}.double .systems article{margin-bottom:8px}} 
+header nav{display:flex;align-items:center;gap:5px}
+header button{border:0;color:#d4e4eb;font-weight:600}
+header button[aria-pressed=true]{background:#d9faf1;color:#084941}
+header>div{min-height:58px;height:auto;padding:9px 0}
+.bar #jump{margin-left:auto;border-color:#cb9447;color:#8e490c;background:#fff8ec}
+.bar #reset{margin-left:0}
+.bar #jump:disabled{background:#f5f7f9;color:#536470;border-color:#dae1e6}
+#switchPlan{background:#e6f7f3;color:#00675c}
+#dbTables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#dbTables article{margin:0;border-top:4px solid #3068ae;padding:14px}
+#dbTables article:last-child{border-color:#078577}
+#dbTables article>div>b{font-size:16px;color:#194a61}
+#dbTables article:last-child>div>b{color:#006a5a}
+#technical .techNote{margin:12px 0;color:#3e596b;font-size:13px}
+#copies [aria-pressed=true]{background:#12796e;color:white;border-color:#12796e}
+.dataset+.dataset{margin-top:18px}
+.dataset h4{font:600 13px/1.5 Consolas,monospace;color:#28475c;margin:0;overflow-wrap:anywhere}
+.dataset .between{gap:5px;margin-bottom:6px}
+.dataset .between>span,.empty{color:#5b7080;font-size:12px}
+.dataset td,.dataset th{font:12px/1.5 Consolas,"Microsoft YaHei",monospace;padding:7px 5px;white-space:nowrap}
+.dataset th{font-weight:600;color:#39566a}
+.dataset .pill{font-size:11px;padding:2px 5px}
+.dataset small{font-size:11px;font-weight:400;display:block;color:#536c7c}
+.dataset .empty{text-align:center;background:#fafcfd;padding:12px;border-bottom:1px solid #e3eaee}
+.dataset td:first-child{color:#19566d}
+.dataset tr:hover td{background:#f2faf8}
+#packet pre{min-width:0}
+#manual h1{overflow-wrap:anywhere}
+@media(max-width:1240px){
+ #dbTables{grid-template-columns:minmax(0,1fr)}
+ .bar #jump{margin-left:0}
+}
+@media(max-width:760px){
+ header>div{justify-content:center;gap:6px}
+ header nav{width:100%;justify-content:center}
+ header button{font-size:13px;padding:6px 8px}
+ .rail{flex-wrap:wrap}
+ .rail button{min-width:29px}
+ .bar #jump,.bar #reset{flex:1}
+ .bar select{min-width:0}
+ #dbTables article{padding:10px}
+}
+@media(max-width:560px){
+ .rail{display:grid;grid-template-columns:repeat(8,1fr)}
+ .rail button{min-width:0}
+ .choice i{overflow-wrap:anywhere}
+ #manual h2{font-size:19px}
+ .controls{flex-wrap:wrap}
+ .controls button{font-size:13px}
+ .dataset .table{border-right:1px solid #dde8ed}
+}
+
+#manual{overflow-wrap:anywhere}
+#manual li{word-break:break-word}
+#demo:has(#technical:not([hidden])) .choice span{display:none}
+#demo:has(#technical:not([hidden])) .choice{padding:9px 12px}
+@media(max-width:560px){
+ .choice span{display:none}
+ .choice[aria-pressed=true]{box-shadow:inset 0 -3px #26b598}
+ .choice{padding:8px}
+ .choices{margin:10px 0}
+ h1{margin-top:12px}
+ .bar{gap:7px}
+ .rail{margin:10px 0}
+ .bar select{padding:7px}
+ .bar button{padding:6px}
+}
+
+
+#proof{background:white;border:1px solid #bcded7;border-left:4px solid #08796e;padding:12px 16px;border-radius:10px;margin:12px 0}
+#proof .explain,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#proof .explain{justify-content:space-between}
+#proof .explain b,#proof>.between b{font-size:16px;color:#124747}
+#proof .explain div div,.context,.legend{font-size:13px;color:#425e70}
+#proof .vs{display:grid;grid-template-columns:1fr 1.35fr;gap:12px;margin:10px 0}
+#proof .vs>div{border-radius:8px;padding:10px 16px;font-size:13px}
+#proof h3{margin-bottom:3px}
+#proof strong{display:block;font-size:15px;margin:4px 0}
+.risk{background:#fff4e4;color:#804116}
+.safe{background:#e9f7f2;color:#07534a}
+.question{margin-top:6px}
+.legend{margin:10px 2px}
+.legend b{color:#183951}
+.ref{display:inline;padding:2px 4px;border-radius:4px;font:600 .97em/1.6 Consolas,monospace;background:var(--paper);color:var(--ink);box-decoration-break:clone;-webkit-box-decoration-break:clone;cursor:pointer;overflow-wrap:anywhere;user-select:text}
+.ref:not([data-mark=""])::before{content:attr(data-mark);font:700 .87em/1.5 "Segoe UI",sans-serif;border-right:1px solid currentColor;padding-right:4px;margin-right:4px}
+.ref:hover,.ref:focus-visible,.ref.selected{outline:2px solid var(--ink);outline-offset:1px}
+.focusing .ref:not(.selected){color:#526578;background:#eef2f5}
+.ref.selected{box-shadow:0 0 0 4px white}
+.key{background:transparent;padding:2px 0;line-height:2}
+.row{padding:5px 0}
+.systems .flow{margin:1px auto 4px;font-size:15px}
+#applied{border-top:4px solid #3268ab}
+#applied h4{color:#174e89}
+#hist code{overflow-wrap:normal}
+.dataset td .ref{font-size:11.5px}
+@media(max-width:1360px){.dataset td,.dataset th{padding:6px 3px;font-size:11.5px}}
+@media(max-width:980px){#proof .vs{grid-template-columns:1fr}.ref{line-height:1.9}}
+@media(max-width:560px){#proof,#proof .vs>div{padding:10px}#proof .explain button{width:100%}.legend{gap:4px}.double .systems .key{font-size:12px}}
+
+
+/* Technical 主表 */
+#demo:has(#technical:not([hidden])) :is(#proof,#hint){display:none}
+#demo:has(#technical:not([hidden])) .legend:not(:has(#clearFocus:not([hidden]))){display:none}
+#demo:has(#technical:not([hidden])) .choices{margin:10px 0}
+#demo:has(#technical:not([hidden])) h1{font-size:25px;margin-top:10px}
+#demo:has(#technical:not([hidden])) .rail{margin:10px 0 6px}
+#demo:has(#technical:not([hidden])) .panel{padding:12px 16px}
+#overview{border-top:3px solid #008071}
+#overview h3{font-size:18px;margin:0;color:#104a49;overflow-wrap:anywhere}
+#overview .smallbtn{border-color:#9dcfc7;color:#075e55;background:#f3fbf9;padding:5px 11px}
+#overview .smallbtn:hover{background:#d8f3ef}
+#overview p,#overview .totals{font-size:13px;color:#455e71}
+#overview p{margin:5px 0 12px}
+#overview .totals{padding-top:10px}
+#overview .totals b{color:#143e4e}
+#overview thead th{color:#324f61;font-size:13px}
+#overview td{padding:9px 10px}
+#overview td small,#overview th small{display:block;font-size:12px;font-weight:400;margin-top:2px}
+#overview td .pair{font:600 13px/1.7 Consolas,monospace;color:#183d53}
+#overview .attemptRow td{background:#fff7e9;color:#803f0a}
+#overview .attemptRow small{color:#803f0a}
+#overview .totals span{overflow-wrap:anywhere}
+#overview .pill{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+#technical details{padding:12px 16px}
+#technical details[open] summary{margin-bottom:12px}
+#copies{margin-bottom:10px}
+
+@media(max-width:760px){
+ #overview table,#overview tbody,#overview tr{display:block}
+ #overview thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ #overview tr{border-top:2px solid #d3e5e9}
+ #overview td{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:7px 4px;overflow-wrap:anywhere}
+ #overview td::before{content:attr(data-label);color:#425d72;margin-right:auto;font-size:12px;font-weight:600}
+ #overview td:first-child{display:block;background:#f0f6f8}
+ #overview td:first-child::before{display:block;margin-bottom:4px}
+ #overview h3{font-size:16px}
+ #demo:has(#technical:not([hidden])) .panel{padding:10px}
+ #demo:has(#technical:not([hidden])) h1{font-size:20px}
+}
+
+
+.docLinks{border-block:1px solid #e4edf1;margin:7px 0;padding:6px 0}
+.docLinks>span{display:block;line-height:2;font-size:13px}
+.double .docLinks>span{font-size:12px}
+#grid small{display:block}
+
+.fieldTag{display:inline-block;font:700 11px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;border-radius:4px;padding:0 6px;letter-spacing:.25px;vertical-align:middle}
+.fieldTag.req{background:#205b99;color:white}
+.fieldTag.biz{background:#006e5b;color:white}
+.fieldTag.rowKey{background:#dfE5f6;color:#38487e}
+.fieldTag.linkKey{background:#e0e7ec;color:#405563}
+#overview .keyCol.req{background:#f2f7ff;border-left:3px solid #3775b6}
+#overview .keyCol.biz{background:#ecf8f4;border-left:3px solid #0b8e75}
+#overview th.keyCol.req{background:#e0edff;color:#15477d}
+#overview th.keyCol.biz{background:#d1efe6;color:#075e4e}
+#overview .keyValue{font:600 13px/1.7 Consolas,monospace;overflow-wrap:anywhere}
+#overview .keyValue.biz{color:#075949}
+#overview td.keyCol{min-width:205px}
+#overview .keyValue.biz .ref[data-mark="DN"]::before{display:none}
+#overview .keyValue.biz .ref[data-mark="DN"]{padding:0}
+#overview th small{font:500 12px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}
+#overview .attemptRow td.keyCol.req{background:#e9f1ff}
+#overview .attemptRow td.keyCol.biz{background:#dcf4eb}
+#overview .attemptRow .match{color:#036249}
+#overview #swapPlan{background:#11554f;color:white;border-color:#11554f}
+#overview #swapPlan:hover{background:#08786b}
+#overview .totals span:first-child{color:#23485c}
+@media(max-width:1150px){
+ #overview td,#overview thead th{padding:7px 6px}
+ #overview thead th{white-space:normal}
+ #overview td.keyCol{min-width:0}
+}
+@media(max-width:760px){
+ #overview td.keyCol{display:block;padding:7px 8px;min-width:0}
+ #overview td.keyCol::before{display:block;margin-bottom:4px;color:#164a78}
+ #overview td.keyCol.biz::before{color:#005a4d}
+ #overview .keyValue{font-size:12px}
+ #overview .flex{gap:6px}
+ #overview .smallbtn{padding:5px 7px;font-size:12px}
+}
+
+#langBtn{border:1px solid #9ce5d7;border-radius:999px;min-width:52px;letter-spacing:.3px}
+</style>
+<header><div>
+  <b>WMS　/　SAP　·　INBOUND</b>
+  <nav id="nav" aria-label="页面">
+    <button id="flowTab" aria-pressed="true">流程演示</button>
+    <button id="techTab" aria-pressed="false">Technical 数据表</button>
+    <button id="langBtn" type="button">EN</button>
+  </nav>
+  <small id="badge">离线模拟　·　HK　/　101 GR</small>
+</div></header>
+<main><section id="demo">
+<h1 id="pageTitle">Acceptance Key 在入库时如何工作？</h1>
+<div class="intro" id="intro">SAP 下发 ASN，WMS 完成卸货后提交收货。选择一种解释，观察同一批货的请求号、凭证和库存如何变化。</div>
+<div class="choices" id="modes"></div>
+<div class="panel"><div class="bar">
+<label><span id="lblScene">情景</span><select id="scene">
+  <optgroup id="grpNormal" label="常规流程">
+    <option value="normal">正常收货</option>
+    <option value="click">重复点击 Upload</option>
+  </optgroup>
+  <optgroup id="grpTech" label="Exception · 技术异常">
+    <option value="drop">网络丢包 · 请求未送达</option>
+    <option value="ack">异步 202 回执丢失</option>
+    <option value="hang">系统未响应 · SAP 处理中</option>
+    <option value="lost" selected>过账后结果丢失</option>
+    <option value="asn">建单回执丢失</option>
+  </optgroup>
+  <optgroup id="grpBiz" label="Exception · 业务异常">
+    <option value="correct">修改单据信息</option>
+    <option value="sapFix">仅调整 SAP · 单据不变</option>
+  </optgroup>
+  <option value="new" hidden>防重对照 · 换号重提</option>
+</select></label>
+<label><span id="lblScope">范围</span><select id="scope"><option value="one">PC · 仅 20001</option><option value="both">PDA · 两条明细</option></select></label>
+<label><span id="lblSync">返回</span><select id="sync"><option value="sync">同步等待</option><option value="async">异步受理</option><option value="both" disabled>同步 / 异步对照</option></select></label>
+<button id="jump">定位异常</button><button id="reset">↺　重置进度</button></div>
+<div class="sub" id="hint"></div>
+<nav class="rail" id="rail" aria-label="步骤"></nav>
+<div class="between"><div class="flex" aria-live="polite"><span class="step" id="counter"></span><span class="headline" id="title"></span></div>
+<div class="flex controls"><button id="prev">上一步</button><button id="next" class="primary"></button><button id="end">看结果</button><button id="switchPlan" hidden>切换 04 看改单</button></div></div>
+<div id="desc" class="caption"></div></div>
+<section id="proof" hidden></section><div class="legend"><b id="legendTitle">单据追踪</b><span id="tracking" aria-live="polite"></span><button class="smallbtn" hidden id="clearFocus">取消聚焦 ×</button></div><section id="technical" hidden></section>
+<div id="process"><div id="board"></div>
+<div class="panel"><div class="between"><h3 id="gridTitle">收货明细与凭证关联</h3><small id="totals"></small></div><div class="table" id="grid"></div><div id="advice"></div></div>
+</div>
+<details id="payload"><summary id="payloadTitle">查看当前事件报文　/　JSON</summary><div id="packet"></div></details>
+<details id="histBox" open><summary id="histTitle">追踪记录　/　点击序号回看</summary><div class="table" id="hist"></div></details>
+<footer id="foot">虚构数据 · 仅演示，不连接生产系统。模式 03 的两个画面为同一案例的独立副本。成功收货指 SAP 已完成 GR，未包含后续上架移库。</footer></section>
+</main>
+<script>
+const F={"a":{"acceptKey":"HK100000000000000101","site":"HK","actor":"SAPREL","createdAt":"2026-12-14T08:10:00+08:00","delivery":"1800004711","version":1,"action":"CREATE","asnNo":"SBL240001","supplier":"0000100234","expectedDate":"2026-12-14","items":[{"item":"000010","material":"MAT-A","plant":"HK01","quantity":"100.000","uom":"PC","po":"4500012345","poItem":"00010","batchManaged":"Y","subinventory":"RCV"},{"item":"000020","material":"MAT-B","plant":"HK01","quantity":"50.000","uom":"PC","po":"4500012345","poItem":"00020","batchManaged":"Y","subinventory":"RCV2"}]},"aa":{"acceptKey":"HK100000000000000101","delivery":"1800004711","version":1,"status":"SUCCESS","messages":[],"jobId":"10001","items":[{"item":"000010","jobLineId":"11001","jobDetailId":"20001"},{"item":"000020","jobLineId":"11002","jobDetailId":"20002"}]},"b":{"acceptKey":"HK200000000000000201","site":"HK","actor":"100234","createdAt":"2026-12-14T09:00:00+08:00","delivery":"1800004711","version":1,"postingDate":"2026-12-14","docCategory":"1","asnNo":"SBL240001","supplier":"0000100234","jobId":"10001","items":[{"rowId":"0000000000000000040001","item":"000010","material":"MAT-A","plant":"HK01","quantity":"60.000","uom":"PC","po":"4500012345","poItem":"00010","jobDetailId":"20001","lotRcvLineId":"30001","lotDetailId":"40001","subinventory":"RCV","lotNo":"LOT-A","packingNo":"PK-10","supplierLot":"SL-MAT-A","dateCode":"2640","countryOfOrigin":"JP","mfgRefNo":"MFG-10"},{"rowId":"0000000000000000040002","item":"000010","material":"MAT-A","plant":"HK01","quantity":"40.000","uom":"PC","po":"4500012345","poItem":"00010","jobDetailId":"20001","lotRcvLineId":"30001","lotDetailId":"40002","subinventory":"RCV","lotNo":"LOT-A","packingNo":"PK-10","supplierLot":"SL-MAT-A","dateCode":"2640","countryOfOrigin":"JP","mfgRefNo":"MFG-10"},{"rowId":"0000000000000000040003","item":"000020","material":"MAT-B","plant":"HK01","quantity":"50.000","uom":"PC","po":"4500012345","poItem":"00020","jobDetailId":"20002","lotRcvLineId":"30002","lotDetailId":"40003","subinventory":"RCV2","lotNo":"LOT-B","packingNo":"PK-20","supplierLot":"SL-MAT-B","dateCode":"2641","countryOfOrigin":"JP","mfgRefNo":"MFG-20"}]},"bb":{"acceptKey":"HK200000000000000201","delivery":"1800004711","status":"PARTIAL","items":[{"rowId":"0000000000000000040001","item":"000010","status":"S","messages":[],"materialDocument":"5000001234","year":"2026","documentItem":"0001","batch":"B000000001"},{"rowId":"0000000000000000040002","item":"000010","status":"S","messages":[],"materialDocument":"5000001234","year":"2026","documentItem":"0001","batch":"B000000001"},{"rowId":"0000000000000000040003","item":"000020","status":"E","messages":[{"severity":"E","code":"SLOC_UNKNOWN","text":"No SAP storage location mapping for HK01 / RCV2.","sapId":"ZWMS","sapNumber":"014"}]}],"messages":[]},"b2":{"acceptKey":"HK200000000000000202","site":"HK","actor":"100234","createdAt":"2026-12-14T09:20:00+08:00","delivery":"1800004711","version":1,"postingDate":"2026-12-14","docCategory":"1","asnNo":"SBL240001","supplier":"0000100234","jobId":"10001","items":[{"rowId":"0000000000000000040003","item":"000020","material":"MAT-B","plant":"HK01","quantity":"50.000","uom":"PC","po":"4500012345","poItem":"00020","jobDetailId":"20002","lotRcvLineId":"30002","lotDetailId":"40003","subinventory":"RCV2","lotNo":"LOT-B","packingNo":"PK-20","supplierLot":"SL-MAT-B","dateCode":"2641","countryOfOrigin":"JP","mfgRefNo":"MFG-20"}],"previousKey":"HK200000000000000201"},"bb2":{"acceptKey":"HK200000000000000202","delivery":"1800004711","status":"SUCCESS","items":[{"rowId":"0000000000000000040003","item":"000020","status":"S","messages":[],"materialDocument":"5000001235","year":"2026","documentItem":"0001","batch":"B000000002"}],"messages":[]}}, $=id=>document.getElementById(id),clone=x=>JSON.parse(JSON.stringify(x))
+let lang='zh'
+try{ if(localStorage.getItem('ak-lang')==='en') lang='en' }catch(e){}
+const EN={
+"直接用业务编号":"Use the business id",
+"一次有效收货对应一个卸货任务。两条任务需要两个独立的业务键。":"One successful receipt maps to one unload task. Two tasks need two business keys.",
+"02　基础版 · 请求防重":"02  Baseline · request key",
+"仅按请求键查重":"Dedupe by request key only",
+"同一次提交重发沿用原号。换号后，单靠流水号无法判断是否已收。":"A retry of the same submit keeps the original key. A new key cannot tell whether the goods were already received.",
+"同步与异步对照":"Sync versus async",
+"同一个请求号，比较等待最终凭证与先拿受理回执的差别。":"Same request key. Compare waiting for the final document with leaving after the 202.",
+"04　增强版 · 换号防重":"04  Enhanced · new-key guard",
+"请求键 + 业务键分别查重":"Check the request key and the business key",
+"换了请求号，SAP 仍能按交货行查到原凭证，拦截重复收货。":"A new request key still matches the original document by delivery line, and the duplicate receipt is blocked.",
+"示例单据过账日期误填为次日，请核实实际收货日期。":"The sample posting date was set to the next day. Check the actual receipt date.",
+"等待 ASN":"Waiting for ASN",
+"尚未发送":"Not sent",
+"SAP 创建单据并不增加收货库存。":"Creating the document in SAP does not increase received stock.",
+"请求丢包":"Packet lost",
+"拒绝重复执行 ":"Duplicate execution refused: ",
+"起点":"Start",
+"SAP 由 PO 创建 ASN":"SAP creates the ASN from the PO",
+"PO 两行共 150 PC。交货单号和 ASN 号分别存储，WMS 尚未建单。":"Two PO lines, 150 PC in total. The delivery number and the ASN are stored separately. WMS has no job yet.",
+"下发 ASN":"Send ASN",
+"SAP 发起 IN01":"SAP starts IN01",
+"SAP 冻结版本 v1，先保存下发标识，再通过 IM 发送完整交货快照。":"SAP freezes version v1, saves the release key, then sends the delivery snapshot through IM.",
+"WMS 已接收":"WMS received",
+"转发 IN01":"Forward IN01",
+"使用交货单和版本作为业务标识。":"The delivery and version are the business id.",
+"K101 属于下发，由 SAP 发号。":"K101 is the release key, issued by SAP.",
+"建立 Job":"Create job",
+"WMS 已建单，SAP 尚未收到回执":"WMS created the job; SAP has not received the acknowledgement",
+"WMS 已保存 Job、行及卸货任务。在 SAP 收到有效 Job ID 前，下发尚未完成。":"WMS saved the job, lines, and unload tasks. Release is not complete until SAP receives a valid job id.",
+"等待回执":"Waiting for acknowledgement",
+"已建立卸货任务":"Unload tasks created",
+"只能生成一张有效 RCV Job。":"Only one active receiving job is allowed.",
+"建单回执丢失":"Job acknowledgement lost",
+"丢失回执":"Ack lost",
+"建单结果丢失":"Job-create result lost",
+"WMS 已提交 Job，SAP 无法判断结果。":"WMS committed the job. SAP cannot tell the outcome.",
+"回执丢失":"Acknowledgement lost",
+"保持冻结，不能另建第二张 Job。":"Stay frozen. Do not create a second job.",
+"原号重发":"Retry original key",
+"WMS 命中已建单记录":"WMS finds the existing job",
+"SAP 使用原下发号和原始正文重发，只有本次传输 Trace 改变。":"SAP resends the original release key and body. Only this trace id changes.",
+"复用已有 Job":"Reuse existing job",
+"恢复 IN01":"Resume IN01",
+"查到 10001，返回已有结果。":"Job 10001 is found and the existing result is returned.",
+"回传 Job":"Return job",
+"SAP 收到 Job 10001":"SAP receives job 10001",
+"原号、Job Header 和两个 Job Detail 已核对。下发成功不代表已经收货。":"The original key, job header, and both job details match. A successful release is not a goods receipt.",
+"IN01 成功":"IN01 succeeded",
+"可以开始 Unload":"Unload can start",
+"下发结束。下一笔 GR 使用自己的标识。":"Release is done. The goods receipt uses its own key.",
+"完成 Unload":"Unload done",
+"卸货已完成，尚未过账":"Unload is done. Nothing is posted yet.",
+"PC 从 20001 发起，两个小包装共 100 PC。20002 待收。":"PC starts from 20001. Two packs, 100 PC. 20002 is still open.",
+"PDA 去重后选中 20001、20002，三条包装明细，一次点击。":"PDA selects 20001 and 20002 once each. Three pack lines, one click.",
+"本地作业":"Local work",
+"Upload 可用":"Upload available",
+"当前 SAP 收货量仍为 0。":"SAP received quantity is still 0.",
+"WMS 保存本次提交":"WMS saves this submit",
+"直接使用卸货任务号。":"The unload task id is the key.",
+"一次点击拆成两次业务提交。":"One click becomes two business submits.",
+"同一任务重发仍用 20001。":"A retry of the same task still uses 20001.",
+"WMS 在首次发送前分配 20 位流水号，并保存请求和业务行的关联。":"Before the first send, WMS assigns a 20-digit key and stores the link to the business lines.",
+"尚未发送 GR":"GR not sent yet",
+"提交中 · 禁止新增":"Submitting · no new submit",
+"此时 WMS 已知道 GR Key，SAP 还没有收到它。":"WMS already has the GR key. SAP has not received it.",
+"再次点击":"Click again",
+"第二台设备命中活动记录":"A second device hits the active record",
+"WMS 按 Job Detail 查到已有提交，阻止第二次新建。":"WMS finds an existing submit for this job detail and blocks a second one.",
+"未产生新请求，也没有发起网络传输。":"No new request and no network call.",
+"网络丢包，IM 没有收到请求":"The packet never reached IM",
+"本次发送在到达 IM 前丢失。WMS 只能观察到超时，不能据此判断 SAP 是否入账。":"The send was lost before IM. WMS only sees a timeout and cannot tell whether SAP posted.",
+"未收到请求":"Request not received",
+"待核对 · 禁止换号":"Check first · do not change the key",
+"保留原 Key 与冻结正文，先查受理记录。":"Keep the original key and frozen body. Look up the acceptance record first.",
+"原号查询":"Query original key",
+"404 · 尚未找到受理记录":"404 · no acceptance record yet",
+"只读查询未命中，仍需排除在途请求与单据已生成但日志遗漏的情况。":"The read-only query missed. In-flight requests, and documents posted with a missing log, still have to be ruled out.",
+"404 · 未找到":"404 · not found",
+"404 不能作为换号或重新过账的依据。":"A 404 is not a reason to change the key or post again.",
+"核对记录":"Reconcile",
+"已排除在途请求和既有过账":"In-flight requests and existing postings are ruled out",
+"模拟核对 IM 队列、SAP 接收日志和物料凭证。接收端有幂等保护，允许原样重传。":"The demo checks the IM queue, the SAP receive log, and material documents. The receiver is idempotent, so the same body may be resent.",
+"核对完成":"Check complete",
+"等待后台恢复":"Waiting for recovery",
+"原 Key、原正文不变。新 Trace 仅标记新的传输。":"The original key and body stay the same. The new trace only marks a new transmission.",
+"202 回执丢失":"202 acknowledgement lost",
+"IM 已受理":"IM accepted",
+"提交 IM":"Submit to IM",
+"IM 已受理，异步 202 回执丢失":"IM accepted; the async 202 was lost",
+"IM 已持久受理":"IM durably accepted",
+"异步端未收到 202，需按原号查询。同步调用仍在等待最终结果。":"The async side missed the 202 and must query the original key. The sync call is still waiting for the final result.",
+"观察两侧终端提示。两条路径都还没有物料凭证。":"Compare the two terminals. Neither path has a material document yet.",
+"IM 先确认接收。用户可以离开，后台继续处理。":"IM confirms receipt first. The user may leave. Processing continues in the background.",
+"WMS 继续等待最终业务响应。":"WMS keeps waiting for the final business response.",
+"202 未送达":"202 not delivered",
+"202 · 已受理":"202 · accepted",
+"同步连接等待中":"Sync call still waiting",
+"受理未知 · 禁止新增":"Acceptance unknown · no new submit",
+"202 已受理 · 可离开":"202 accepted · you may leave",
+"等待 SAP · 不可重提":"Waiting for SAP · do not resubmit",
+"查询原号，避免重复排队。":"Query the original key. Do not queue a second request.",
+"已受理不等于已经收货。":"Accepted is not received.",
+"同步调用同样要能恢复丢失的响应。":"A sync call must also recover a lost response.",
+"核对受理":"Confirm acceptance",
+"原号查询确认受理":"The query confirms the original key was accepted",
+"异步端查到 202，继续等待后台回写。SAP 尚未收到 GR。同步端无需查询。":"The async side finds the 202 and waits for the write-back. SAP has not received the GR. The sync side does not query.",
+"WMS 等待":"WMS waiting",
+"不新增提交，不重复发送。":"No new submit and no resend.",
+"发送 SAP":"Send to SAP",
+"SAP 收到 GR 请求":"SAP receives the GR request",
+"本模式仅按流水号判断是否为同一次提交。":"This mode only checks whether the serial key is the same submit.",
+"SAP 按站点、动作和任务 ID 核查已有操作。":"SAP checks site, action, and task id against existing operations.",
+"先检查提交号，再按交货单和 ASN Item 检查是否已有 GR。":"Check the request key first, then the delivery and ASN item for an existing GR.",
+"转发 IN02":"Forward IN02",
+"接收与提交是两个时间点。此时没有新凭证。":"Receive and post are two moments. There is no new document yet.",
+"等待超时":"Wait timed out",
+"SAP 未及时响应，原任务仍在处理":"SAP did not answer in time. The original task is still processing.",
+"SAP 已登记原 Key，尚未生成凭证。WMS 的等待超时无法判定收货失败。":"SAP registered the original key and has no document yet. A WMS timeout does not mean the receipt failed.",
+"待核对 · 禁止重提":"Check first · do not resubmit",
+"不要改单或换号。使用原 Key 查询处理进度。":"Do not correct the document or change the key. Query progress with the original key.",
+"原号查进度":"Query progress",
+"202 · 原请求仍在处理":"202 · original request still processing",
+"保留同一个请求，等待 SAP 完成。查询不会再次提交 GR。":"Keep the same request and wait for SAP. The query does not submit GR again.",
+"202 · 处理中":"202 · processing",
+"后台跟进 · 禁止重提":"Background follow-up · do not resubmit",
+"只发 GET，不重发 POST。持续无结果时转人工核对。":"Send GET only. Do not POST again. If it stays open, hand it to a person.",
+"发现配置异常":"Configuration gap",
+"SAP 缺少收货库位映射":"SAP is missing the storage-location mapping",
+"单据内容正确。SAP 在过账前发现 HK01 缺少库位映射，暂停原请求，尚未生成凭证。":"The document is correct. Before posting, SAP finds that HK01 has no storage-location mapping, pauses the original request, and creates no document.",
+"等待处理结果":"Waiting for the outcome",
+"由 SAP 维护映射。原请求尚未完成，WMS 无需修改单据。":"SAP maintains the mapping. The original request is not finished, so WMS does not change the document.",
+"通知 WMS":"Notify WMS",
+"WMS 保留原单，等待 SAP 修复":"WMS keeps the original document and waits for SAP",
+"SAP 已确认未过账，原请求保持待处理。WMS 不修改日期、数量或任务，也不重复 Upload。":"SAP confirmed nothing was posted. The original request stays pending. WMS does not change the date, quantity, or task, and does not Upload again.",
+"等待 SAP 修复":"Waiting for the SAP fix",
+"等待 SAP · 无需重发":"Waiting for SAP · no resend",
+"原 Key 和原报文保持不变。":"The original key and payload stay unchanged.",
+"修复 SAP":"Fix SAP",
+"SAP 补齐 HK01 库位映射":"SAP adds the HK01 storage-location mapping",
+"SAP 维护收货库位映射并核对原请求。原任务均未过账，无需 WMS 再次提交。":"SAP maintains the mapping and checks the original request. Nothing was posted, so WMS does not submit again.",
+"等待 SAP 继续处理":"Waiting for SAP to continue",
+"只修复 SAP 配置，单据内容和请求号均不变。":"Only the SAP configuration changes. The document and request key stay the same.",
+"仅可继续未过账、内容未变的待处理请求":"Only an unposted, unchanged pending request can continue",
+"继续原请求":"Resume original request",
+"SAP 使用原 Key 继续处理":"SAP continues with the original key",
+"SAP 读取之前保存的请求。WMS 没有发起第二次收货，传输次数不增加。":"SAP reads the request it already saved. WMS does not start a second receipt, and the send count does not increase.",
+"查看报文可核对原 Key、过账日期与任务明细。":"The payload still shows the original key, posting date, and task lines.",
+"执行 GR":"Post GR",
+"单据过账日期填写错误":"The posting date on the document is wrong",
+"SAP 已提交收货凭证":"SAP posted the material document",
+"实际收货日为 2026-12-14，单据误填为 2026-12-15。SAP 校验失败，未生成凭证。":"The receipt date is 2026-12-14, but the document says 2026-12-15. SAP rejects it and creates no document.",
+"SAP 已使用原单据完成收货。原 Key 保持不变，每个任务生成一张凭证，等待回写。":"SAP received the original document. The key is unchanged. Each task gets one document, waiting to be written back.",
+"两个包装的 60 + 40 PC 合并到同一凭证行。WMS 尚未收到最终结果。":"60 + 40 PC share one document line. WMS does not have the final result yet.",
+"等待最终结果":"Waiting for the final result",
+"需要由 WMS 修改过账日期。请先等待明确的失败回执。":"WMS must correct the posting date. Wait for a clear failure first.",
+"SAP 已入账 ":"SAP posted ",
+" PC，WMS 已确认 0 PC。":" PC. WMS has confirmed 0 PC.",
+"已过账 · 结果丢失":"Posted · result lost",
+"丢失结果":"Result lost",
+"SAP 有凭证，WMS 结果未知":"SAP has the document. WMS does not know the result.",
+"同步丢失响应，异步丢失后台回写。两条路径都需要恢复原结果。":"Sync lost the response. Async lost the background write-back. Both must recover the original result.",
+"模拟异步后台结果未写回，监控发现任务超期。":"The async write-back never arrived. Monitoring finds the task overdue.",
+"模拟 SAP 成功后同步响应丢失。终端等待超时。":"After SAP succeeds, the sync response is lost. The terminal times out.",
+"结果未送达":"Result not delivered",
+"待核对 · 禁止新提交":"Check first · no new submit",
+"不要换号。查询或重发原请求，确认已有凭证。":"Do not change the key. Query or resend the original request and confirm the existing document.",
+"原号查状态":"Query status",
+"WMS 按原号查询，不触发新过账":"WMS queries the original key and does not post again",
+"模拟查询服务暂不可用，以便演示相同内容的安全重发。若查询成功，应直接回写已有结果。":"The query service is unavailable in this demo, so a safe resend of the same body can be shown. A successful query should write back the existing result.",
+"503 · 查询暂不可用":"503 · query unavailable",
+"503 · 不可用":"503 · unavailable",
+"仅当接收方已实现幂等保护时才允许原号重发，否则保持冻结并核对。":"Resend the original key only if the receiver is idempotent. Otherwise stay frozen and reconcile.",
+"同一个 Key，新的 Trace":"Same key, new trace",
+"SAP 发现原请求已完成，读取已保存的处理结果，不再调用过账逻辑。":"SAP sees that the original request is complete, returns the saved result, and does not post again.",
+"原号恢复":"Recovered by original key",
+"回放原结果":"Replay original result",
+"对照追踪记录，发送正文未变。新增凭证 0 张。":"The trail shows the body is unchanged. Zero new documents.",
+"回写结果":"Write back",
+"WMS 已确认失败，需要改单":"WMS confirmed the failure and must correct the document",
+"SAP 修复完成，原单已回写":"The SAP fix is done. The original document is written back.",
+"WMS 已确认本次收货":"WMS confirmed this receipt",
+"所有选中任务均未过账。WMS 核实实际日期，保留原始失败记录。":"None of the selected tasks were posted. WMS checks the real date and keeps the original failure.",
+"只调整了 SAP 库位映射。原 Key、报文和任务均未改变，WMS 已收到凭证。":"Only the SAP storage-location mapping changed. Key, payload, and tasks are unchanged, and WMS has the document.",
+"20001 已完成，20002 仍待收 50 PC。":"20001 is done. 20002 still has 50 PC open.",
+"两组均已完成。WMS 按 ROW_ID 记录物料凭证。":"Both groups are done. WMS stores the material document by ROW_ID.",
+"后台已回写":"Written back in the background",
+"200 · 最终结果":"200 · final result",
+"请修正过账日期":"Correct the posting date",
+"已回写 · 查看凭证":"Written back · view document",
+"保留原单，禁止覆盖原报文。":"Keep the original document. Do not overwrite the original payload.",
+"原号处理完成。WMS 未再次 Upload。":"The original key is finished. WMS did not Upload again.",
+"当前已确认 ":"Confirmed ",
+" PC。相同凭证行只计一次。":" PC. The same document line is counted once.",
+"核对改单规则":"Check the correction rule",
+"任务号固定，暂停提交":"The task id is fixed, so submit is paused",
+"需要把过账日期从 2026-12-15 改为 2026-12-14。01 直接使用任务号，尚未约定如何区分修订版本。":"The posting date must change from 2026-12-15 to 2026-12-14. Mode 01 uses the task id and has no rule yet for a revision.",
+"未发起新请求":"No new request",
+"待确认修订规则":"Waiting for a revision rule",
+"保留原失败记录。可切换 04 查看关联新号的做法。":"Keep the original failure. Open 04 to see a linked new key.",
+"保存改单":"Save correction",
+"WMS 修改过账日期，生成 K202":"WMS changes the posting date and issues K202",
+"过账日期从 2026-12-15 改为 2026-12-14。新请求关联原号 K201，任务与数量不变。":"The posting date changes from 2026-12-15 to 2026-12-14. The new request links to K201. Task and quantity stay the same.",
+"等待发送":"Waiting to send",
+"已保存改单":"Correction saved",
+"原失败记录保留，改单尚未发送。":"The original failure stays. The correction is not sent yet.",
+"提交改单":"Submit correction",
+"IM 已受理改单":"IM accepted the correction",
+"使用新 Key 发送修正后的单据。":"The corrected document is sent with a new key.",
+"改单已受理":"Correction accepted",
+"SAP 还未登记本次提交。":"SAP has not registered this submit yet.",
+"接收改单":"Receive correction",
+"SAP 收到修正单据":"SAP receives the corrected document",
+"新请求 K202 携带正确的过账日期。原请求 K201 保留失败记录。":"K202 carries the correct posting date. K201 keeps the failure.",
+"转发改单":"Forward correction",
+"改单处理中，尚无新凭证。":"The correction is in process. There is no new document yet.",
+"改单过账":"Post correction",
+"SAP 已按修正日期过账":"SAP posted with the corrected date",
+"新提交已过账，原单没有凭证。WMS 等待结果回写。":"The new submit is posted. The original request has no document. WMS waits for the write-back.",
+"等待结果":"Waiting for the result",
+"等待改单结果":"Waiting for the correction result",
+"实际入账 ":"Posted ",
+" PC。":" PC.",
+"确认结果":"Confirm result",
+"改单完成，已确认 ":"Correction done, ",
+"过账日期已更正。K201 保留失败记录，K202 成功，两个请求关联同一批任务。":"The posting date is corrected. K201 keeps the failure, K202 succeeds, and both requests point at the same tasks.",
+"20001 已确认":"20001 confirmed",
+"整单收货完成":"The whole receipt is complete",
+"可在 Technical 查看两次提交的过账日期和凭证。":"Technical tables show both posting dates and documents.",
+"换号重提":"Resubmit with a new key",
+"同一批货，另一端换号再发":"Same goods, resent from another end with a new key",
+"首次收货已经完成。模拟另一端绕过 WMS 保护，仅把 K201 换成 K202，交货单、明细与数量都不变。":"The first receipt is done. Another end bypasses the WMS guard and only changes K201 to K202. Delivery, lines, and quantity stay the same.",
+"转发换号请求":"Forward the new-key request",
+"这是一次异常尝试。下方 SUCCESS 属于原单，K202 尚未获准过账。":"This is an exception attempt. SUCCESS below belongs to the original receipt. K202 is not allowed to post.",
+"查请求号":"Check request key",
+"第一步 · K202 未命中请求表":"Step 1 · K202 is not in the request table",
+"02 和 04 查到的结果相同。K202 没用过，能否证明这批货还没收过？":"02 and 04 see the same result. K202 is unused. Does that prove these goods were never received?",
+"等待 SAP 判断":"Waiting for SAP",
+"02 只查请求号。":"02 only checks the request key.",
+"04 继续查已经成功的收货动作。":"04 goes on to check completed receipt actions.",
+"查看风险":"See the risk",
+"查收货组":"Check receipt groups",
+"02 · 新号通过请求检查，仍有重复风险":"02 · the new key passes the request check, and a duplicate is still possible",
+"04 · 已找到原凭证，拦截换号重提":"04 · the original document was found, so the new-key resubmit is blocked",
+"02 无法仅凭 K202 判断业务是否重复。演示在过账前暂停，实际 SAP 仍可能有其他校验。":"02 cannot tell from K202 alone whether the business action is a duplicate. The demo stops before posting. A real SAP system may still have other checks.",
+"按站点、交货单、ASN 行和 GR 查到 ":"Matched ",
+" 个已完成组。返回 409 ALREADY_APPLIED，新增 0 PC。":" completed groups by site, delivery, ASN line, and GR. Returns 409 ALREADY_APPLIED. Added quantity is 0.",
+"风险点暂停，不模拟重复入账。":"Stopped at the risk. No duplicate posting is simulated.",
+"保留 K201 原凭证，K202 未生成新凭证。":"K201 keeps its document. K202 creates none.",
+"模拟误重提":"Simulate a mistaken resubmit",
+"业务号不变，返回原结果":"The business id is unchanged, so the original result is returned",
+"20001 仍指相同收货任务，不存在另分配流水号的步骤。":"20001 still means the same receipt task. There is no step that issues another serial key.",
+"原业务数据未改变，新增收货数量 0。":"The business data is unchanged. Added quantity is 0.",
+"任务 ":"Task ",
+" 的物料凭证不一致":" has inconsistent material documents",
+"采购订单":"Purchase order",
+"入库交货单":"Inbound delivery",
+"收货 Job":"Receiving job",
+"下发请求":"Release request",
+"交货单下发版本":"Delivery release version",
+"首次收货请求":"First receipt request",
+"新收货请求":"New receipt request",
+"卸货任务 1":"Unload task 1",
+"卸货任务 2":"Unload task 2",
+"物料凭证 1":"Material document 1",
+"物料凭证 2":"Material document 2",
+" · 点击追踪":" · click to trace",
+"追踪":"Trace",
+"正在追踪 ":"Tracing ",
+"同色、同标记、同编号指向同一单据。点击编号可追踪，IM 仅展示经手引用。":"The same color, mark, and number mean the same document. Click a number to trace it. IM only shows references it handled.",
+"交货单 / ASN":"Delivery / ASN",
+"异常尝试":"Exception attempt",
+"本次判断":"This decision",
+"已拦截 · 新增 0 PC":"Blocked · 0 PC added",
+"存在风险 · 暂停":"Risk · paused",
+"核对中":"Checking",
+"原单 ":"Original ",
+"SAP · 入库交货":"SAP · inbound delivery",
+"<small>登记的 GR Key</small>":"<small>Registered GR keys</small>",
+"已过账":"Posted",
+"<small>SAP 实际过账</small>":"<small>SAP posted quantity</small>",
+"IM · 传输":"IM · transport",
+"<small>经手的 GR Key</small>":"<small>GR keys handled</small>",
+"已转交":"Handed off",
+"当前事件":"Current event",
+"GR Key（Job Detail ID）":"GR Key (Job Detail ID)",
+"已回写":"Written back",
+"操作":"Action",
+"<small>WMS 已确认</small>":"<small>WMS confirmed</small>",
+"异步 · 先受理":"Async · accept first",
+"同步 · 等待最终结果":"Sync · wait for the final result",
+"04 多查一次实际收货记录":"04 also checks the completed receipt",
+"02 只查请求号":"02 only checks the request key",
+"原号重发，02 和 04 都能恢复。换号重提同一批货，04 还能按已过账的交货行拦截。":"A retry of the original key is recovered by both 02 and 04. If the same goods come back under a new key, 04 can still block them by the posted delivery line.",
+"</div></div><button class=\"primary\" onclick=\"compareAt()\">换号对照 · 02 vs 04 →</button></div>":"</div></div><button class=\"primary\" onclick=\"compareAt()\">Compare a new key · 02 vs 04 →</button></div>",
+"<button class=\"smallbtn\" onclick=\"go(fault)\">逐步回放判断</button>":"<button class=\"smallbtn\" onclick=\"go(fault)\">Replay the decision</button>",
+"<button class=\"smallbtn\" onclick=\"go(runs[0].length-1)\">看对照结果</button>":"<button class=\"smallbtn\" onclick=\"go(runs[0].length-1)\">See the comparison</button>",
+"<div class=\"between\"><b>同一笔收货　K201 → K202</b><span>":"<div class=\"between\"><b>Same receipt  K201 → K202</b><span>",
+"两边都没查到 K202。接下来，04 还会按交货行查什么？":"Neither side found K202. What does 04 check next on the delivery line?",
+"请求号变了，交货单、ASN 行、动作和数量都没变。":"The request key changed. Delivery, ASN line, action, and quantity did not.",
+"请求号已存在":"Request key already exists",
+"K202 未命中请求表":"K202 missed the request table",
+" → 凭证 ":" → document ",
+"<div class=\"vs\"><div class=\"risk\"><h3>02　只查请求号</h3>":"<div class=\"vs\"><div class=\"risk\"><h3>02  Request key only</h3>",
+" → 请求检查通过":" → request check passed",
+"<strong>无法识别重复业务 · 风险点暂停</strong>未模拟再次过账，SAP 其他校验仍可能拦截。</div>":"<strong>Cannot recognize the duplicate · paused at the risk</strong>No second posting is simulated. Other SAP checks may still block it.</div>",
+"<div class=\"safe\"><h3>04　请求号 + 业务防重</h3>":"<div class=\"safe\"><h3>04  Request key + business guard</h3>",
+" → 按站点、交货单、ASN 行、GR 查成功记录":" → match site, delivery, ASN line, and GR against completed receipts",
+"　拦截重提，新增 0 PC</strong></div></div>":" resubmit blocked, 0 PC added</strong></div></div>",
+"<div class=\"context\">01 直接用任务号，同一任务不能另发流水号。03 沿用 04，只比较返回方式。当前模拟每个 ASN 行仅完整收一次。</div>":"<div class=\"context\">01 uses the task id, so the same task cannot get another serial key. 03 follows 04 and only compares how the response returns. Each ASN line is received once in full.</div>",
+"ASN 行":"ASN line",
+"物料":"Material",
+"Lot 收货行 / 明细":"Lot line / detail",
+"计划数量":"Planned qty",
+"WMS 回写":"WMS write-back",
+"任务 20001 的两个包装合计 60 + 40 = 100 PC，成功后共用一张物料凭证。":"The two packs on task 20001 are 60 + 40 = 100 PC and share one material document after success.",
+"每个成功的 Job Detail ID 对应一张 SAP 物料凭证。":"Each successful job detail id maps to one SAP material document.",
+"01　任务号防重":"01  Task-id guard",
+"Job Detail ID 直接用作收货键。每条卸货任务只收一次。":"Job detail id is the receipt key. Each unload task is received once.",
+"02　只查请求键":"02  Request key only",
+"SAP 只检查 ACCEPT_KEY。Job Detail ID 用于关联凭证，换号后不参与查重。":"SAP checks ACCEPT_KEY only. Job detail id links the document and is not part of the duplicate check after a key change.",
+"03　同步与异步":"03  Sync and async",
+"查重规则沿用 04。按任务比较同步和异步回写时点，202 只表示受理。":"Duplicate rules follow 04. Compare when sync and async write back. 202 only means accepted.",
+"04　在 02 基础上增加业务查重":"04  Adds a business check on top of 02",
+"先查请求号，再按站点、交货单、ASN 行、动作查已过账记录。任一命中都不会重复执行。":"Check the request key, then site, delivery, ASN line, and action against posted records. Either hit blocks a second post.",
+"已保存":"Saved",
+"202 已受理":"202 accepted",
+"处理中":"Processing",
+"结果未知":"Result unknown",
+"待 SAP 修复":"Waiting for SAP",
+"成功":"Success",
+"失败":"Failed",
+"待回执":"Waiting for ack",
+"未收到":"Not received",
+"过账日期 ":"Posting date ",
+" · 原号 ":" · previous ",
+"第 ":"Run ",
+" 次执行":"",
+"IN01 下发键":"IN01 release key",
+"交货单 / 版本":"Delivery / version",
+"SAP 下发状态":"SAP release status",
+"WMS 建单状态":"WMS job status",
+"尚未下发":"Not released",
+"已确认 Job ":"Job confirmed ",
+"待下发":"Waiting to release",
+"已建 Job ":"Job created ",
+"已接收":"Received",
+"业务键":"Business key",
+"请求键 · Request Key":"Request key",
+"业务键 · Business Key":"Business key",
+"站点 / 交货单 / ASN 行 / 动作":"Site / delivery / ASN line / action",
+"Job Detail ID<small>关联凭证</small>":"Job Detail ID<small>Links the document</small>",
+"数量":"Qty",
+"WMS · 同步":"WMS · sync",
+"WMS · 异步":"WMS · async",
+"<span class=\"tryLabel\">换号尝试":"<span class=\"tryLabel\">New-key attempt",
+" · 未命中":" · miss",
+"<b class=\"match\">已命中</b> 原请求 ":"<b class=\"match\">Hit</b> original ",
+"待查业务键":"Business key still to check",
+"已登记":"Registered",
+"未登记":"Not registered",
+"<strong>已拦截 · 新增 0 PC</strong>":"<strong>Blocked · 0 PC added</strong>",
+"原凭证 ":"original document ",
+"无法识别重复 · 暂停":"Duplicate not recognized · paused",
+"无新增回写":"No new write-back",
+"等待判断":"Waiting for the decision",
+"IN01 · 交货下发":"IN01 · delivery release",
+"SAP 已登记任务键":"Task keys registered by SAP",
+"SAP 已登记请求键":"Request keys registered by SAP",
+"已过账业务键":"Posted business keys",
+"未启用业务键检查":"Business-key check is off",
+"查看收货键值 →":"View receipt keys →",
+"<button class=\"smallbtn\" onclick=\"compareAt()\">验证换号重提 →</button>":"<button class=\"smallbtn\" onclick=\"compareAt()\">Try a new-key resubmit →</button>",
+"同一步看 04 · 开启业务查重":"Same step on 04 · turn on the business check",
+"同一步看 02 · 只查请求号":"Same step on 02 · request key only",
+"K202 未命中请求表。02 到此结束，无法识别同一笔收货。切换 04 可看第二次检查。":"K202 missed the request table. 02 stops here and cannot recognize the same receipt. Switch to 04 to see the second check.",
+"K202 未命中请求表，但业务键仍命中 K201 的原凭证。SAP 拦截重复收货，新增 0 PC。":"K202 missed the request table, but the business key still matches K201's document. SAP blocks the duplicate. 0 PC added.",
+"　当前尚未 Upload。":" Upload has not happened yet.",
+"SAP 已过账 <b>":"SAP posted <b>",
+" PC</b>　·　WMS 已确认 <b>":" PC</b> · WMS confirmed <b>",
+"行键":"row key",
+"<div class=\"empty\">当前步骤暂无记录</div>":"<div class=\"empty\">No rows at this step</div>",
+" 行</span></div>":" rows</span></div>",
+"<small>执行序号 · Job Detail ID</small>":"<small>Run · job detail id</small>",
+"关联":"link",
+"收货请求":"Receipt request",
+"分配与结果":"Allocation and result",
+"<small>执行序号 · ASN 行</small>":"<small>Run · ASN line</small>",
+"行键 1/2":"row key 1/2",
+"行键 2/2":"row key 2/2",
+"MBLNR / 错误<small>MJAHR / ZEILE</small>":"MBLNR / error<small>MJAHR / ZEILE</small>",
+"业务防重 · 仅登记已过账组":"Business guard · posted groups only",
+"KEY · 业务键":"KEY · business key",
+"原 ACCEPT_KEY":"Original ACCEPT_KEY",
+"本次换号检查":"This new-key check",
+"命中 · ALREADY_APPLIED":"Hit · ALREADY_APPLIED",
+"交货下发":"Delivery release",
+"KEY · 下发":"KEY · release",
+"入库交货 · 模拟视图":"Inbound delivery · simulated view",
+"计划 PC":"Planned PC",
+"任务与物料凭证 · 模拟视图":"Task and material document · simulated view",
+"行键 1/3":"row key 1/3",
+"行键 2/3":"row key 2/3",
+"行键 3/3":"row key 3/3",
+"交货接收":"Delivery received",
+"任务与下发号关联":"Task linked to the release key",
+"收货行与包装":"Receipt line and packs",
+"收货区":"Receiving area",
+"已确认":"Confirmed",
+"传输尝试":"Transmission attempts",
+"接口 / 方法":"Interface / method",
+"事件":"Event",
+"KEY · 任务号":"KEY · task id",
+"KEY · 请求号":"KEY · request key",
+"SAP / WMS 原始模拟表":"SAP / WMS source tables",
+"KEY 用于防重，行键用于定位表内记录，关联用于回查其他记录。带序号的行键须合并使用。标记仅描述本演示。":"A KEY is for duplicate checks. A row key locates a record. A link points at another record. Numbered row keys are used together. Marks describe this demo only.",
+"明细副本":"Detail copy",
+"同步副本":"Sync copy",
+"异步副本":"Async copy",
+"传输记录 · TRACE_LOG":"Transmissions · TRACE_LOG",
+"202 回执丢失仅影响异步端。 ":"A lost 202 only affects the async side. ",
+"01 · 假设每条卸货任务只收一次。":"01 · each unload task is received once.",
+"两条任务分开发送，页面显示两份请求。":"The two tasks are sent separately, so the page shows two requests.",
+"业务 Key 取 20001。":"The business key is 20001.",
+"02 · 一次逻辑提交一个流水号。点击“换号对照”可查看保护范围。":"02 · one logical submit, one serial key. Use Compare a new key to see what the guard covers.",
+"03 · 固定推荐方案，按相同业务步骤对照两种反馈。两组库存互不影响。":"03 · the recommended rules, comparing two responses on the same business steps. The two stocks do not affect each other.",
+"04 · SAP 按站点、交货单、ASN 行和 GR 登记成功组。每个 ASN 行仅完整收一次。":"04 · SAP registers a successful group by site, delivery, ASN line, and GR. Each ASN line is received once in full.",
+"单据正确。SAP 补齐库位映射，继续处理原 Key。WMS 不改单、不重发。":"The document is correct. SAP adds the storage-location mapping and continues the original key. WMS does not correct or resend.",
+"WMS 需要修改过账日期。任务号固定，需先约定改单规则。":"WMS must change the posting date. The task id is fixed, so a correction rule is needed first.",
+"WMS 需要修改过账日期。确认原单未过账后，以新 Key 关联原单。":"WMS must change the posting date. After confirming the original was not posted, link a new key to it.",
+"重新演示 ↺":"Replay ↺",
+"SAP 已收 ":"SAP received ",
+" PC　·　WMS 确认 ":" PC · WMS confirmed ",
+" PC　·　SAP 待收 ":" PC · SAP still open ",
+"步骤":"Step",
+"动作":"Action",
+"方向":"Direction",
+"SAP / WMS 确认量":"SAP / WMS confirmed",
+"WMS 状态":"WMS status",
+"异步 ":"Async ",
+"同步 ":"Sync ",
+"异步":"Async",
+"同步":"Sync",
+"Technical · SAP 与 WMS 数据表":"Technical · SAP and WMS tables",
+"按当前步骤对照两端的模拟记录。点击编号可追踪同一单据。":"Compare the simulated records for this step. Click a number to trace one document.",
+"Acceptance Key 在入库时如何工作？":"How does an Acceptance Key work on inbound?",
+"SAP 下发 ASN，WMS 完成卸货后提交收货。选择一种解释，观察同一批货的请求号、凭证和库存如何变化。":"SAP sends the ASN. After unload, WMS submits the receipt. Pick one model and watch how request keys, documents, and stock change for the same goods.",
+"Acceptance Key · 入库交互演示":"Acceptance Key · Inbound demo",
+"页面":"Page",
+"流程演示":"Flow",
+"Technical 数据表":"Technical tables",
+"切换语言":"Switch language",
+"离线模拟　·　HK　/　101 GR":"Offline demo · HK / 101 GR",
+"情景":"Scenario",
+"常规流程":"Normal flow",
+"Exception · 技术异常":"Exception · technical",
+"Exception · 业务异常":"Exception · business",
+"正常收货":"Normal receipt",
+"重复点击 Upload":"Repeat Upload clicks",
+"网络丢包 · 请求未送达":"Packet loss · request never arrives",
+"异步 202 回执丢失":"Async 202 acknowledgement lost",
+"系统未响应 · SAP 处理中":"No response · SAP still processing",
+"过账后结果丢失":"Result lost after posting",
+"修改单据信息":"Correct the document",
+"仅调整 SAP · 单据不变":"Fix SAP only · document unchanged",
+"防重对照 · 换号重提":"Duplicate check · resubmit with a new key",
+"范围":"Scope",
+"PC · 仅 20001":"PC · 20001 only",
+"PDA · 两条明细":"PDA · both lines",
+"返回":"Response",
+"同步等待":"Wait synchronously",
+"异步受理":"Accept asynchronously",
+"同步 / 异步对照":"Sync / async side by side",
+"定位异常":"Jump to fault",
+"↺　重置进度":"↺ Reset",
+"上一步":"Back",
+"看结果":"See result",
+"切换 04 看改单":"Open 04 to see the correction",
+"单据追踪":"Document trail",
+"取消聚焦 ×":"Clear focus ×",
+"收货明细与凭证关联":"Receipt lines and material documents",
+"查看当前事件报文　/　JSON":"Current event payload / JSON",
+"追踪记录　/　点击序号回看":"Trail / click a step to replay",
+"虚构数据 · 仅演示，不连接生产系统。模式 03 的两个画面为同一案例的独立副本。成功收货指 SAP 已完成 GR，未包含后续上架移库。":"Fictional data, for demonstration only. Not connected to production. Mode 03 shows two independent copies of the same case. A successful receipt means SAP has posted GR. Putaway is out of scope.",
+"已受理 · 可离开":"Accepted · you may leave"
+}
+function tr(zh){return lang==='en'?(EN[zh]??zh):zh}
+function modeTabs(){return [
+['01　BUSINESS KEY',tr("直接用业务编号"),tr("一次有效收货对应一个卸货任务。两条任务需要两个独立的业务键。")],
+[tr("02　基础版 · 请求防重"),tr("仅按请求键查重"),tr("同一次提交重发沿用原号。换号后，单靠流水号无法判断是否已收。")],
+['03　SYNC / ASYNC',tr("同步与异步对照"),tr("同一个请求号，比较等待最终凭证与先拿受理回执的差别。")],
+[tr("04　增强版 · 换号防重"),tr("请求键 + 业务键分别查重"),tr("换了请求号，SAP 仍能按交货行查到原凭证，拦截重复收货。")]]}
+let mode=0,pos=0,runs=[],lastSync='sync',priorScope='one'
+const K1=F.a.acceptKey,K2=F.b.acceptKey,K3=F.b2.acceptKey
+// 每一步保存两端独立的请求与结果。重放只读快照。
+const unique = values => [...new Set(values)]
+const detailIds = p => unique(p.items.map(item=>item.jobDetailId))
+// 以卸货任务归集包装和凭证。SAP 业务防重仍按完整交货行判断。
+function groupsOf(p){
+ return detailIds(p).map(jobDetailId=>{
+   const lines=p.items.filter(x=>x.jobDetailId===jobDetailId)
+   const item=lines[0].item
+   return {businessKey:[p.site,p.delivery,item,'GR'].join('/'),item,jobDetailId,
+     quantity:lines.reduce((total,x)=>total+Number(x.quantity),0)}
+ })
+}
+function taskResult(entry,jobDetailId){
+ if(!entry?.result)return null
+ const lines=entry.request.items.filter(x=>x.jobDetailId===jobDetailId)
+ const matches=lines.map(x=>entry.result.items.find(r=>r.rowId===x.rowId))
+ if(!matches.length||matches.some(r=>!r))return null
+ const error=matches.find(r=>r.status==='E')
+ if(error)return error
+ const docs=unique(matches.map(r=>r.year+'/'+r.materialDocument))
+ if(docs.length!==1)throw Error(tr("任务 ")+jobDetailId+tr(" 的物料凭证不一致"))
+ return matches[0]
+}
+function successfulGroups(entries){
+ return entries.flatMap(entry=>groupsOf(entry.request).flatMap(g=>{
+   const line=taskResult(entry,g.jobDetailId)
+   if(line?.status!=='S')return []
+   const {materialDocument,year,documentItem,batch}=line
+   return [{...g,acceptKey:entry.request.acceptKey,materialDocument,year,documentItem,batch}]
+ }))
+}
+function inspectGR(p,entries,applied){
+ const existing=entries.findLast(x=>x.request.acceptKey===p.acceptKey)
+ if(existing){
+   const same=JSON.stringify(existing.request)===JSON.stringify(p)
+   return {requestHit:true,decision:!same?'KEY_CONFLICT':existing.result?'REPLAY':'PROCESSING',matches:[]}
+ }
+ const groups=groupsOf(p)
+ if(!applied)return {requestHit:false,decision:'REQUEST_ONLY',matches:[]}
+ const matches=applied.filter(g=>groups.some(x=>x.businessKey===g.businessKey))
+ return {requestHit:false,decision:matches.length?'ALREADY_APPLIED':'CLEAR',matches}
+}
+function postingDateError(){return {severity:'E',code:'POSTING_DATE_INVALID',text:tr('示例单据过账日期误填为次日，请核实实际收货日期。')}}
+function build(async,sc,all){
+ const biz=mode===0,reqOnly=mode===1,single=!all,N=single?100:150
+ const release=biz?'1800004711/v1':K1, keys=biz?(all?['20001','20002']:['20001']):[K2]
+ const sapFix=sc==='sapFix',correct=sc==='correct'
+ const a={...F.a,acceptKey:release},ack={...F.aa,acceptKey:release}
+ const rows=F.b.items.slice(0,all?3:2)
+ const posts=keys.map(k=>({...F.b,acceptKey:k,postingDate:correct?'2026-12-15':F.b.postingDate,
+   items:rows.filter(r=>!biz||k===r.jobDetailId)}))
+ function response(p,invalidDate=false){
+   const source=[...F.bb.items.slice(0,2),F.bb2.items[0]]
+   const items=p.items.map(({item,rowId})=>invalidDate?
+     {item,rowId,status:'E',messages:[postingDateError()]}:source.find(r=>r.rowId===rowId))
+   return {...F.bb,acceptKey:p.acceptKey,items,status:invalidDate?'FAILED':'SUCCESS'}
+ }
+ const log=[],s={sap:'ASN READY',wh:'NO JOB',sq:0,wq:0,un:0,job:false,link:false,rel:false,relW:false,
+   pda:tr("等待 ASN"),im:tr("尚未发送"),dir:'SAP',trace:'—',ak:[],tip:tr("SAP 创建单据并不增加收货库存。"),async,
+   release,releaseState:'',sapRows:[],wmsRows:[],attempts:[],applied:mode>=2?[]:null,imKeys:[]}
+ let tid=0
+ function transmit(method,ids,event){
+   const traces=ids.map(key=>{
+     const id='T'+String(++tid).padStart(2,'0')
+     s.attempts.push({id,method,key,event})
+     if(method.endsWith('POST')&&event!==tr("请求丢包")&&!s.imKeys.includes(key))s.imKeys.push(key)
+     return id
+   })
+   return traces.join(' / ')
+ }
+ function add(action,title,desc,patch,payload){
+   Object.assign(s,{action,title,desc,warn:false},patch)
+   s.sk=unique(s.sapRows.map(x=>x.request.acceptKey))
+   s.wk=unique(s.wmsRows.map(x=>x.request.acceptKey))
+   log.push(clone({...s,payload}))
+ }
+ function register(store,requests,status){
+   return requests.map(request=>{
+     const run=1+store.filter(x=>x.request.acceptKey===request.acceptKey).length
+     const entry={request,run,status}
+     store.push(entry)
+     return entry
+   })
+ }
+ function setStatus(entries,status){for(const row of entries)row.status=status}
+ function finish(entries,results){
+   for(const row of entries){
+     row.result=results.find(x=>x.acceptKey===row.request.acceptKey)
+     row.status=row.result.status
+   }
+ }
+ function receive(requests){
+   for(const p of requests){
+     const check=inspectGR(p,s.sapRows,s.applied)
+     if(!['CLEAR','REQUEST_ONLY'].includes(check.decision))throw Error(tr("拒绝重复执行 ")+check.decision)
+   }
+   return register(s.sapRows,requests,'PROCESSING')
+ }
+ function commit(entries,results){
+   finish(entries,results)
+   if(s.applied)s.applied.push(...successfulGroups(entries))
+ }
+ function lookup(http,status){
+   return keys.map(acceptKey=>({method:'GET',path:'/api/v1/requests/'+encodeURIComponent(acceptKey),http,status,acceptKey}))
+ }
+ function accepted(ids){
+   return async?ids.map(acceptKey=>({http:202,acceptKey,status:'PROCESSING',retryAfterSeconds:3})):null
+ }
+ add(tr("起点"),tr("SAP 由 PO 创建 ASN"),tr("PO 两行共 150 PC。交货单号和 ASN 号分别存储，WMS 尚未建单。"),{},
+    {po:'4500012345',delivery:a.delivery,asnNo:a.asnNo,items:a.items})
+ add(tr("下发 ASN"),tr("SAP 发起 IN01"),tr("SAP 冻结版本 v1，先保存下发标识，再通过 IM 发送完整交货快照。"),
+    {dir:'SAP → IM → WMS',trace:transmit('IN01 POST',[release],tr("WMS 已接收")),im:tr("转发 IN01"),
+    sap:'WAIT ACK',releaseState:'WAIT_ACK',wh:'RECEIVED',rel:true,relW:true,ak:[release],
+    tip:biz?tr("使用交货单和版本作为业务标识。"):tr("K101 属于下发，由 SAP 发号。")},a)
+ add(tr("建立 Job"),tr("WMS 已建单，SAP 尚未收到回执"),tr("WMS 已保存 Job、行及卸货任务。在 SAP 收到有效 Job ID 前，下发尚未完成。"),
+    {job:true,wh:'JOB CREATED',im:tr("等待回执"),dir:'WMS',pda:tr("已建立卸货任务"),tip:tr("只能生成一张有效 RCV Job。")},ack)
+ if(sc==='asn'){
+   s.attempts[0].event=tr("建单回执丢失")
+   add(tr("丢失回执"),tr("建单结果丢失"),tr("WMS 已提交 Job，SAP 无法判断结果。"),
+      {sap:'UNKNOWN',releaseState:'UNKNOWN',dir:'WMS × SAP',im:tr("回执丢失"),warn:true,tip:tr("保持冻结，不能另建第二张 Job。")},{timeout:true})
+   add(tr("原号重发"),tr("WMS 命中已建单记录"),tr("SAP 使用原下发号和原始正文重发，只有本次传输 Trace 改变。"),
+      {trace:transmit('IN01 POST',[release],tr("复用已有 Job")),im:tr("恢复 IN01"),dir:'SAP → IM → WMS',tip:tr("查到 10001，返回已有结果。")},a)
+ }
+ add(tr("回传 Job"),tr("SAP 收到 Job 10001"),tr("原号、Job Header 和两个 Job Detail 已核对。下发成功不代表已经收货。"),
+    {link:true,sap:'RELEASED',releaseState:'SUCCESS',wh:'READY TO UNLOAD',dir:'WMS → IM → SAP',im:tr("IN01 成功"),
+    pda:tr("可以开始 Unload"),tip:tr("下发结束。下一笔 GR 使用自己的标识。")},ack)
+ add(tr("完成 Unload"),tr("卸货已完成，尚未过账"),single?tr("PC 从 20001 发起，两个小包装共 100 PC。20002 待收。"):tr("PDA 去重后选中 20001、20002，三条包装明细，一次点击。"),
+    {un:N,wh:'READY',im:tr("本地作业"),dir:single?'WMS / PC':'WMS / PDA',trace:'—',ak:[],pda:tr("Upload 可用"),tip:tr("当前 SAP 收货量仍为 0。")},
+    {jobId:'10001',selected:unique(rows.map(x=>x.jobDetailId)),details:rows})
+ const local=register(s.wmsRows,posts,'SUBMITTED')
+ add('Upload',tr("WMS 保存本次提交"),biz?tr("直接使用卸货任务号。")+(all?tr("一次点击拆成两次业务提交。"):tr("同一任务重发仍用 20001。")):tr("WMS 在首次发送前分配 20 位流水号，并保存请求和业务行的关联。"),
+    {wh:'SUBMITTED',ak:keys,dir:'WMS',im:tr("尚未发送 GR"),pda:tr("提交中 · 禁止新增"),tip:tr("此时 WMS 已知道 GR Key，SAP 还没有收到它。")},posts)
+ if(sc==='click')add(tr("再次点击"),tr("第二台设备命中活动记录"),tr("WMS 按 Job Detail 查到已有提交，阻止第二次新建。"),
+    {warn:true,tip:tr("未产生新请求，也没有发起网络传输。")},{activeKeys:keys,sendNew:false})
+ if(sc==='drop'){
+   setStatus(local,'UNKNOWN')
+   add(tr("请求丢包"),tr("网络丢包，IM 没有收到请求"),tr("本次发送在到达 IM 前丢失。WMS 只能观察到超时，不能据此判断 SAP 是否入账。"),
+     {warn:true,wh:'UNKNOWN',dir:'WMS × IM',trace:transmit('IN02 POST',keys,tr("请求丢包")),im:tr("未收到请求"),
+     pda:tr("待核对 · 禁止换号"),tip:tr("保留原 Key 与冻结正文，先查受理记录。")},{requests:posts,timeout:true})
+   add(tr("原号查询"),tr("404 · 尚未找到受理记录"),tr("只读查询未命中，仍需排除在途请求与单据已生成但日志遗漏的情况。"),
+     {warn:true,dir:'WMS → IM',trace:transmit('GET',keys,tr("404 · 未找到")),im:tr("404 · 未找到"),tip:tr("404 不能作为换号或重新过账的依据。")},lookup(404,'NOT_FOUND'))
+   add(tr("核对记录"),tr("已排除在途请求和既有过账"),tr("模拟核对 IM 队列、SAP 接收日志和物料凭证。接收端有幂等保护，允许原样重传。"),
+     {dir:'IM / SAP',trace:'—',im:tr("核对完成"),pda:tr("等待后台恢复"),tip:tr("原 Key、原正文不变。新 Trace 仅标记新的传输。")},
+     {acceptKeys:keys,inFlight:false,sapRequests:0,documents:0,idempotent:true})
+ }
+ const ackLost=sc==='ack'&&async
+ const waiting=async?'ACCEPTED':'PROCESSING'
+ setStatus(local,ackLost?'UNKNOWN':waiting)
+ const sent=transmit('IN02 POST',keys,ackLost?tr("202 回执丢失"):tr("IM 已受理"))
+ add(sc==='drop'?tr("原号重发"):tr("提交 IM"),sc==='ack'?tr("IM 已受理，异步 202 回执丢失"):tr("IM 已持久受理"),
+   sc==='ack'?tr("异步端未收到 202，需按原号查询。同步调用仍在等待最终结果。"):mode===2?tr("观察两侧终端提示。两条路径都还没有物料凭证。"):async?tr("IM 先确认接收。用户可以离开，后台继续处理。"):tr("WMS 继续等待最终业务响应。"),
+   {trace:sent,warn:ackLost,wh:ackLost?'UNKNOWN':waiting,dir:ackLost?'WMS → IM × WMS':'WMS → IM',
+    im:ackLost?tr("202 未送达"):async?tr("202 · 已受理"):tr("同步连接等待中"),
+    pda:ackLost?tr("受理未知 · 禁止新增"):async?tr("202 已受理 · 可离开"):tr("等待 SAP · 不可重提"),
+    tip:ackLost?tr("查询原号，避免重复排队。"):async?tr("已受理不等于已经收货。"):tr("同步调用同样要能恢复丢失的响应。")},
+   {requests:posts,initialResponse:ackLost?null:accepted(keys),...(ackLost?{lostResponse:202}:{})})
+ if(sc==='ack'){
+   setStatus(local,waiting)
+   add(tr("核对受理"),tr("原号查询确认受理"),tr("异步端查到 202，继续等待后台回写。SAP 尚未收到 GR。同步端无需查询。"),
+     {dir:async?'WMS → IM':tr("WMS 等待"),trace:async?transmit('GET',keys,tr("202 · 已受理")):'—',wh:waiting,
+      im:async?tr("202 · 已受理"):tr("同步连接等待中"),pda:async?tr("已受理 · 可离开"):tr("等待 SAP · 不可重提"),tip:tr("不新增提交，不重复发送。")},
+     async?lookup(202,'PROCESSING'):{waiting:true})
+ }
+ const remote=receive(posts)
+ add(tr("发送 SAP"),tr("SAP 收到 GR 请求"),reqOnly?tr("本模式仅按流水号判断是否为同一次提交。"):biz?tr("SAP 按站点、动作和任务 ID 核查已有操作。"):tr("先检查提交号，再按交货单和 ASN Item 检查是否已有 GR。"),
+    {dir:'IM → SAP',trace:sent,im:tr("转发 IN02"),sap:'PROCESSING',tip:tr("接收与提交是两个时间点。此时没有新凭证。")},posts)
+ if(sc==='hang'){
+   setStatus(local,'UNKNOWN')
+   add(tr("等待超时"),tr("SAP 未及时响应，原任务仍在处理"),tr("SAP 已登记原 Key，尚未生成凭证。WMS 的等待超时无法判定收货失败。"),
+     {warn:true,wh:'UNKNOWN',dir:'SAP … IM',im:tr("等待超时"),pda:tr("待核对 · 禁止重提"),tip:tr("不要改单或换号。使用原 Key 查询处理进度。")},
+     {acceptKeys:keys,timeout:true,outcome:'UNKNOWN'})
+   setStatus(local,'PROCESSING')
+   add(tr("原号查进度"),tr("202 · 原请求仍在处理"),tr("保留同一个请求，等待 SAP 完成。查询不会再次提交 GR。"),
+     {wh:'PROCESSING',dir:'WMS → IM → SAP',trace:transmit('GET',keys,tr("202 · 处理中")),im:tr("202 · 处理中"),
+     pda:tr("后台跟进 · 禁止重提"),tip:tr("只发 GET，不重发 POST。持续无结果时转人工核对。")},lookup(202,'PROCESSING'))
+ }
+ if(sapFix){
+   const issue={code:'SLOC_MAPPING_MISSING',plant:'HK01',acceptKeys:keys,status:'WAIT_SAP'}
+   setStatus(remote,'WAIT_SAP')
+   add(tr("发现配置异常"),tr("SAP 缺少收货库位映射"),tr("单据内容正确。SAP 在过账前发现 HK01 缺少库位映射，暂停原请求，尚未生成凭证。"),
+     {warn:true,dir:'SAP',sap:'WAIT_SAP',im:tr("等待处理结果"),tip:tr("由 SAP 维护映射。原请求尚未完成，WMS 无需修改单据。")},issue)
+   setStatus(local,'WAIT_SAP')
+   add(tr("通知 WMS"),tr("WMS 保留原单，等待 SAP 修复"),tr("SAP 已确认未过账，原请求保持待处理。WMS 不修改日期、数量或任务，也不重复 Upload。"),
+     {warn:true,dir:'SAP → IM → WMS',im:tr("等待 SAP 修复"),wh:'WAIT_SAP',pda:tr("等待 SAP · 无需重发"),tip:tr("原 Key 和原报文保持不变。")},issue)
+   add(tr("修复 SAP"),tr("SAP 补齐 HK01 库位映射"),tr("SAP 维护收货库位映射并核对原请求。原任务均未过账，无需 WMS 再次提交。"),
+     {dir:'SAP',trace:'—',im:tr("等待 SAP 继续处理"),tip:tr("只修复 SAP 配置，单据内容和请求号均不变。")},
+     {plant:'HK01',mapping:'READY',acceptKeys:keys,existingDocuments:0})
+   const ready=remote.every((entry,i)=>entry.status==='WAIT_SAP'&&!entry.result&&
+     JSON.stringify(entry.request)===JSON.stringify(posts[i])&&
+     !s.applied?.some(done=>groupsOf(entry.request).some(g=>g.businessKey===done.businessKey)))
+   if(!ready)throw Error(tr("仅可继续未过账、内容未变的待处理请求"))
+   setStatus(remote,'PROCESSING')
+   add(tr("继续原请求"),tr("SAP 使用原 Key 继续处理"),tr("SAP 读取之前保存的请求。WMS 没有发起第二次收货，传输次数不增加。"),
+     {dir:'SAP',sap:'PROCESSING',tip:tr("查看报文可核对原 Key、过账日期与任务明细。")},
+     {operation:'RESUME',originalRequests:remote.map(e=>e.request),newUpload:false})
+ }
+ const results=posts.map(p=>response(p,correct))
+ const amt=correct?0:N,status=correct?'FAILED':'SUCCESS'
+ commit(remote,results)
+ add(tr("执行 GR"),correct?tr("单据过账日期填写错误"):tr("SAP 已提交收货凭证"),
+    correct?tr("实际收货日为 2026-12-14，单据误填为 2026-12-15。SAP 校验失败，未生成凭证。"):
+    sapFix?tr("SAP 已使用原单据完成收货。原 Key 保持不变，每个任务生成一张凭证，等待回写。"):tr("两个包装的 60 + 40 PC 合并到同一凭证行。WMS 尚未收到最终结果。"),
+    {dir:'SAP',trace:sapFix?'—':sent,im:tr("等待最终结果"),sap:status,sq:amt,warn:correct,
+    tip:correct?tr("需要由 WMS 修改过账日期。请先等待明确的失败回执。"):tr("SAP 已入账 ")+amt+tr(" PC，WMS 已确认 0 PC。")},results)
+ if(sc==='lost'){
+   setStatus(local,'UNKNOWN')
+   for(const entry of s.attempts)if(entry.method==='IN02 POST')entry.event=tr("已过账 · 结果丢失")
+   add(tr("丢失结果"),tr("SAP 有凭证，WMS 结果未知"),mode===2?tr("同步丢失响应，异步丢失后台回写。两条路径都需要恢复原结果。"):async?tr("模拟异步后台结果未写回，监控发现任务超期。"):tr("模拟 SAP 成功后同步响应丢失。终端等待超时。"),
+     {dir:'SAP × WMS',im:tr("结果未送达"),wh:'UNKNOWN',warn:true,pda:tr("待核对 · 禁止新提交"),tip:tr("不要换号。查询或重发原请求，确认已有凭证。")},
+     {outcome:'UNKNOWN',acceptKeys:keys})
+   add(tr("原号查状态"),tr("WMS 按原号查询，不触发新过账"),tr("模拟查询服务暂不可用，以便演示相同内容的安全重发。若查询成功，应直接回写已有结果。"),
+     {dir:'WMS → IM',im:tr("503 · 查询暂不可用"),trace:transmit('GET',keys,tr("503 · 不可用")),warn:true,
+      tip:tr("仅当接收方已实现幂等保护时才允许原号重发，否则保持冻结并核对。")},lookup(503,'UNAVAILABLE'))
+   add(tr("原号重发"),tr("同一个 Key，新的 Trace"),tr("SAP 发现原请求已完成，读取已保存的处理结果，不再调用过账逻辑。"),
+     {dir:'WMS → IM → SAP',im:tr("原号恢复"),trace:transmit('IN02 POST',keys,tr("回放原结果")),tip:tr("对照追踪记录，发送正文未变。新增凭证 0 张。")},posts)
+ }
+ finish(local,results)
+ add(tr("回写结果"),correct?tr("WMS 已确认失败，需要改单"):sapFix?tr("SAP 修复完成，原单已回写"):tr("WMS 已确认本次收货"),
+    correct?tr("所有选中任务均未过账。WMS 核实实际日期，保留原始失败记录。"):
+    sapFix?tr("只调整了 SAP 库位映射。原 Key、报文和任务均未改变，WMS 已收到凭证。"):single?tr("20001 已完成，20002 仍待收 50 PC。"):tr("两组均已完成。WMS 按 ROW_ID 记录物料凭证。"),
+    {wh:status,dir:'SAP → IM → WMS',wq:amt,im:async||sapFix||sc==='hang'?tr("后台已回写"):tr("200 · 最终结果"),
+     pda:correct?tr("请修正过账日期"):tr("已回写 · 查看凭证"),warn:correct,
+     tip:correct?tr("保留原单，禁止覆盖原报文。"):sapFix?tr("原号处理完成。WMS 未再次 Upload。"):tr("当前已确认 ")+amt+tr(" PC。相同凭证行只计一次。")},results)
+ if(correct){
+   if(biz){
+     add(tr("核对改单规则"),tr("任务号固定，暂停提交"),tr("需要把过账日期从 2026-12-15 改为 2026-12-14。01 直接使用任务号，尚未约定如何区分修订版本。"),
+       {warn:true,dir:'WMS',trace:'—',im:tr("未发起新请求"),pda:tr("待确认修订规则"),tip:tr("保留原失败记录。可切换 04 查看关联新号的做法。")},
+       {originalDate:posts[0].postingDate,correctedDate:F.b.postingDate,submitted:false})
+     return log
+   }
+   const p={...posts[0],postingDate:F.b.postingDate,createdAt:F.b2.createdAt,acceptKey:K3,previousKey:K2}
+   const ids=[p.acceptKey],retry=register(s.wmsRows,[p],'SUBMITTED'),result=response(p)
+   add(tr("保存改单"),tr("WMS 修改过账日期，生成 K202"),tr("过账日期从 2026-12-15 改为 2026-12-14。新请求关联原号 K201，任务与数量不变。"),
+     {dir:'WMS',im:tr("等待发送"),trace:'—',wh:'SUBMITTED',ak:ids,pda:tr("已保存改单"),tip:tr("原失败记录保留，改单尚未发送。")},p)
+   setStatus(retry,waiting)
+   add(tr("提交改单"),tr("IM 已受理改单"),tr("使用新 Key 发送修正后的单据。"),
+     {dir:'WMS → IM',im:async?tr("202 · 已受理"):tr("同步连接等待中"),trace:transmit('IN02 POST',ids,tr("改单已受理")),
+      wh:waiting,pda:async?tr("202 已受理 · 可离开"):tr("等待 SAP · 不可重提"),tip:tr("SAP 还未登记本次提交。")},
+     {request:p,initialResponse:accepted(ids)?.[0]??null})
+   const received=receive([p])
+   add(tr("接收改单"),tr("SAP 收到修正单据"),tr("新请求 K202 携带正确的过账日期。原请求 K201 保留失败记录。"),
+     {dir:'IM → SAP',im:tr("转发改单"),sap:'PROCESSING',tip:tr("改单处理中，尚无新凭证。")},p)
+   commit(received,[result])
+   add(tr("改单过账"),tr("SAP 已按修正日期过账"),tr("新提交已过账，原单没有凭证。WMS 等待结果回写。"),
+     {dir:'SAP',im:tr("等待结果"),sq:N,sap:'SUCCESS',pda:tr("等待改单结果"),tip:tr("实际入账 ")+N+' PC。'},result)
+   finish(retry,[result])
+   add(tr("确认结果"),tr("改单完成，已确认 ")+N+' PC',tr("过账日期已更正。K201 保留失败记录，K202 成功，两个请求关联同一批任务。"),
+     {wq:N,wh:'SUCCESS',dir:'SAP → IM → WMS',im:async?tr("后台已回写"):tr("200 · 最终结果"),
+     pda:single?tr("20001 已确认"):tr("整单收货完成"),tip:tr("可在 Technical 查看两次提交的过账日期和凭证。")},result)
+ }
+ if(sc==='new'){
+   const k=biz?keys[0]:K3,obj={...posts[0],acceptKey:k}
+   const check=inspectGR(obj,s.sapRows,s.applied)
+   const code=check.decision==='REQUEST_ONLY'?'RISK':check.decision
+   if(!biz){
+     const stage={request:obj,original:posts[0].acceptKey,groups:groupsOf(obj)}
+     add(tr("换号重提"),tr("同一批货，另一端换号再发"),tr("首次收货已经完成。模拟另一端绕过 WMS 保护，仅把 K201 换成 K202，交货单、明细与数量都不变。"),
+       {warn:true,probe:stage,ak:[k],trace:transmit('IN02 POST',[k],tr("换号重提")),dir:'WMS → IM → SAP',im:tr("转发换号请求"),
+        tip:tr("这是一次异常尝试。下方 SUCCESS 属于原单，K202 尚未获准过账。")},{attempt:obj})
+     stage.requestHit=check.requestHit
+     add(tr("查请求号"),tr("第一步 · K202 未命中请求表"),tr("02 和 04 查到的结果相同。K202 没用过，能否证明这批货还没收过？"),
+       {warn:true,dir:'SAP',im:tr("等待 SAP 判断"),tip:reqOnly?tr("02 只查请求号。"):tr("04 继续查已经成功的收货动作。")},
+       {acceptKey:k,requestHit:check.requestHit})
+     stage.decision=code
+     stage.matches=check.matches
+     s.attempts.at(-1).event=code
+     add(reqOnly?tr("查看风险"):tr("查收货组"),reqOnly?tr("02 · 新号通过请求检查，仍有重复风险"):tr("04 · 已找到原凭证，拦截换号重提"),
+       reqOnly?tr("02 无法仅凭 K202 判断业务是否重复。演示在过账前暂停，实际 SAP 仍可能有其他校验。"):
+       tr("按站点、交货单、ASN 行和 GR 查到 ")+check.matches.length+tr(" 个已完成组。返回 409 ALREADY_APPLIED，新增 0 PC。"),
+       {warn:true,dir:'SAP → IM → WMS',im:code,tip:reqOnly?tr("风险点暂停，不模拟重复入账。"):tr("保留 K201 原凭证，K202 未生成新凭证。")},
+       {attempt:obj,decision:code,requestHit:check.requestHit,...(!reqOnly?{http:409,matches:check.matches,addedQuantity:0}:{})})
+     return log
+   }
+   add(tr("模拟误重提"),tr("业务号不变，返回原结果"),tr("20001 仍指相同收货任务，不存在另分配流水号的步骤。"),
+     {warn:true,ak:[k],trace:transmit('IN02 POST',[k],code),dir:'WMS → IM → SAP',im:code,
+      tip:tr("原业务数据未改变，新增收货数量 0。")},
+     {attempt:obj,decision:code})
+ }
+ return log
+}
+function mapping(s){
+ const pairs=unique(s.wmsRows.map(({request:p})=>p.acceptKey+(lang==='zh'?'（':' (')+detailIds(p).join(lang==='zh'?'、':', ')+(lang==='zh'?'）':')')))
+ return keyview(pairs)
+}
+const badge=v=>'<span class="pill '+(/SUCCESS|RELEASED/.test(v)?'ok':/UNKNOWN|PARTIAL|CONFLICT|RISK|FAILED/.test(v)?'warning':'')+'">'+v+'</span>'
+const kv=(a,b)=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>'
+const keyview=ks=>'<div class="key">'+(ks.join('<br>')||'—')+'</div>'
+const qty=v=>'<div class="qty">'+v+' <small>/ 150 PC</small></div>'
+// 固定样本的单据标记。缩写与全号指向同一份引用，正文和复制出的 JSON 不变。
+const references=new Map([
+ [F.a.items[0].po,['PO','采购订单','#e3ebf8','#345270']],
+ [F.a.delivery,['DN','入库交货单','#dcecff','#134c9c']],
+ [F.a.asnNo,['AS','ASN','#efe4ff','#673698']],
+ [F.aa.jobId,['J','收货 Job','#ffead2','#964808']],
+ [K1,['K101','下发请求','#d5f4f9','#075773']],
+ [F.a.delivery+'/v1',['V1','交货单下发版本','#d5f4f9','#075773']],
+ [K2,['K201','首次收货请求','#d6f6e9','#00624f']],
+ [K3,['K202','新收货请求','#ffe0ec','#992058']],
+ ['20001',['D1','卸货任务 1','#e9edff','#36469b']],
+ ['20002',['D2','卸货任务 2','#f1e6d6','#784b20']],
+ ['5000001234',['M1','物料凭证 1','#fff1b8','#795000']],
+ ['5000001235',['M2','物料凭证 2','#e3f4c9','#3d6114']]
+])
+const aliases={K101:K1,K201:K2,K202:K3}
+const refRegex=new RegExp('(?<![A-Za-z0-9])('+[...references.keys(),...Object.keys(aliases)].sort((a,b)=>b.length-a.length).join('|')+')(?![A-Za-z0-9])','g')
+let focusKey=''
+function paintRefs(root){
+ const tree=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
+ const texts=[]
+ for(let n=tree.nextNode();n;n=tree.nextNode())if(!n.parentElement.closest('button,.ref')&&n.data.match(refRegex))texts.push(n)
+ for(const node of texts){
+   const frag=document.createDocumentFragment()
+   let cursor=0
+   for(const match of node.data.matchAll(refRegex)){
+     const value=match[0],key=aliases[value]||value,[mark,rawName,bg,ink]=references.get(key);const name=tr(rawName)
+     const tag=document.createElement('span')
+     tag.className='ref'
+     tag.style.setProperty('--paper',bg)
+     tag.style.setProperty('--ink',ink)
+     tag.dataset.ref=key
+     tag.dataset.mark=value===mark?'':mark
+     tag.title=name+' · '+key+tr(" · 点击追踪")
+     tag.textContent=value
+     if(root.id==='board'){
+       tag.tabIndex=0
+       tag.setAttribute('role','button')
+       tag.setAttribute('aria-label',tr("追踪")+' '+name+' '+key)
+     }
+     frag.append(node.data.slice(cursor,match.index),tag)
+     cursor=match.index+value.length
+   }
+   frag.append(node.data.slice(cursor))
+   node.replaceWith(frag)
+ }
+}
+function refreshFocus(){
+ const tags=[...$('demo').querySelectorAll('.ref')].filter(tag=>!tag.closest('[hidden]'))
+ const matches=tags.filter(t=>t.dataset.ref===focusKey)
+ if(!matches.length)focusKey=''
+ for(const tag of tags){
+   tag.classList.toggle('selected',tag.dataset.ref===focusKey)
+   if(tag.hasAttribute('role'))tag.setAttribute('aria-pressed',tag.dataset.ref===focusKey)
+ }
+ $('demo').classList.toggle('focusing',!!focusKey)
+ $('clearFocus').hidden=!focusKey
+ $('tracking').textContent=focusKey?tr("正在追踪 ")+tr(references.get(focusKey)[1])+' · '+focusKey:tr("同色、同标记、同编号指向同一单据。点击编号可追踪，IM 仅展示经手引用。")
+}
+$('clearFocus').onclick=()=>{focusKey='';refreshFocus()}
+$('demo').addEventListener('click',e=>{
+ const key=e.target.dataset.ref
+ if(key&&!window.getSelection().toString()){focusKey=key===focusKey?'':key;refreshFocus()}
+})
+$('demo').addEventListener('keydown',e=>{
+ if(e.key==='Escape')$('clearFocus').click()
+ if(e.target.dataset.ref&&[' ','Enter'].includes(e.key)){e.preventDefault();e.target.click()}
+})
+function documentLinks(entries,label){
+ const pairs=successfulGroups(entries).map(g=>'<span>'+g.jobDetailId+' → '+g.materialDocument+'</span>')
+ return '<div class="docLinks"><small>Job Detail ID → SAP Material Document · '+label+'</small>'+(pairs.join('')||'<span>—</span>')+'</div>'
+}
+function lane(s){
+ const shared=seen=>kv(tr("交货单 / ASN"),seen?F.a.delivery+' · '+F.a.asnNo:'—')
+ const job=id=>kv('RCV Job',id?F.aa.jobId:'—')
+ const release=seen=>kv('IN01',seen?s.release:'—')
+ const heading=(name,status)=>'<div class="between"><h3>'+name+'</h3>'+badge(status)+'</div>'
+ const newAttempt=s.probe?kv(tr("异常尝试"),s.probe.request.acceptKey)+kv(tr("本次判断"),s.probe.decision==='ALREADY_APPLIED'?tr("已拦截 · 新增 0 PC"):s.probe.decision==='RISK'?tr("存在风险 · 暂停"):tr("核对中")):''
+ const prefix=s.probe?tr("原单 "):''
+ const sap='<article>'+heading(tr("SAP · 入库交货"),prefix+s.sap)+kv('PO',F.a.items[0].po)+shared(true)+job(s.link)+release(s.rel)+
+   tr("<small>登记的 GR Key</small>")+keyview(s.sk)+newAttempt+documentLinks(s.sapRows,tr("已过账"))+tr("<small>SAP 实际过账</small>")+qty(s.sq)+'</article>'
+ const im='<article>'+heading(tr("IM · 传输"),s.trace)+'<div class="flow">'+s.dir+'</div>'+shared(s.relW)+job(s.link)+release(s.relW)+
+   tr("<small>经手的 GR Key</small>")+keyview(s.imKeys.filter(k=>k!==s.release))+documentLinks(s.wmsRows,tr("已转交"))+
+   kv(tr("当前事件"),s.im)+'<div class="tip '+(s.warn?'warn':'')+'">'+s.tip+'</div></article>'
+ const wh='<article>'+heading('WMS · PDA / PC',prefix+s.wh)+kv('Unload',s.un+' PC')+shared(s.relW)+job(s.job)+release(s.relW)+
+   '<small>'+tr("GR Key（Job Detail ID）")+'</small>'+mapping(s)+newAttempt+documentLinks(s.wmsRows,tr("已回写"))+kv(tr("操作"),s.pda)+tr("<small>WMS 已确认</small>")+qty(s.wq)+'</article>'
+ return '<div class="unit">'+(mode===2?'<h3>'+(s.async?tr("异步 · 先受理"):tr("同步 · 等待最终结果"))+'</h3>':'')+'<div class="systems">'+sap+im+wh+'</div></div>'
+}
+function compareAt(){
+ $('scene').value='new'
+ if(mode!==1&&mode!==3)choose(3)
+ else restart()
+ go(runs[0].length-1)
+}
+function proof(s){
+ const p=s.probe
+ const target=$('proof')
+ target.hidden=!!businessHint($('scene').value)||(mode!==3&&mode!==1&&!p)
+ if(target.hidden){target.innerHTML='';return}
+ if(!p){
+   const intro=mode===3?tr("04 多查一次实际收货记录"):tr("02 只查请求号")
+   const note=tr("原号重发，02 和 04 都能恢复。换号重提同一批货，04 还能按已过账的交货行拦截。")
+   target.innerHTML='<div class="explain"><div><b>'+intro+'</b><div>'+note+tr("</div></div><button class=\"primary\" onclick=\"compareAt()\">换号对照 · 02 vs 04 →</button></div>")
+   return
+ }
+ const final=!!p.decision
+ const tested=p.requestHit!==undefined
+ const groups=p.groups.map(g=>g.item+' · '+g.quantity+' PC').join(lang==='zh'?'，':', ')
+ const fact=tr("<div class=\"between\"><b>同一笔收货　K201 → K202</b><span>")+p.request.site+' / '+p.request.delivery+' / GR　'+groups+'</span>'+
+   (final?tr("<button class=\"smallbtn\" onclick=\"go(fault)\">逐步回放判断</button>"):tr("<button class=\"smallbtn\" onclick=\"go(runs[0].length-1)\">看对照结果</button>"))+'</div>'
+ if(!final){
+   target.innerHTML=fact+'<div class="question">'+(tested?tr("两边都没查到 K202。接下来，04 还会按交货行查什么？"):tr("请求号变了，交货单、ASN 行、动作和数量都没变。"))+'</div>'
+   return
+ }
+ // 以同一份已成功的业务事实，分别运行两种查重规则。对照不会改写当前方案的表。
+ const first=inspectGR(p.request,s.sapRows,null)
+ const second=inspectGR(p.request,s.sapRows,s.applied||successfulGroups(s.sapRows))
+ const miss=check=>check.requestHit?tr("请求号已存在"):tr("K202 未命中请求表")
+ const hits=second.matches.map(g=>'<div>'+g.acceptKey+' · Job Detail '+g.jobDetailId+tr(" → 凭证 ")+g.materialDocument+' · '+g.quantity+' PC</div>').join('')
+ target.innerHTML=fact+tr("<div class=\"vs\"><div class=\"risk\"><h3>02　只查请求号</h3>")+miss(first)+tr(" → 请求检查通过")+
+  tr("<strong>无法识别重复业务 · 风险点暂停</strong>未模拟再次过账，SAP 其他校验仍可能拦截。</div>")+
+  tr("<div class=\"safe\"><h3>04　请求号 + 业务防重</h3>")+miss(second)+tr(" → 按站点、交货单、ASN 行、GR 查成功记录")+hits+
+  '<strong>409 · '+second.decision+tr("　拦截重提，新增 0 PC</strong></div></div>")+
+  tr("<div class=\"context\">01 直接用任务号，同一任务不能另发流水号。03 沿用 04，只比较返回方式。当前模拟每个 ASN 行仅完整收一次。</div>")
+}
+function decorate(s){
+ proof(s)
+ for(const id of ['proof','board','desc','hist','grid','packet'])paintRefs($(id))
+ refreshFocus()
+}
+
+function renderDocumentGrid(s){
+ const rows=groupsOf(F.b).map(g=>{
+   const id=g.jobDetailId
+   const lines=F.b.items.filter(x=>x.jobDetailId===id)
+   const link=F.aa.items.find(x=>x.jobDetailId===id)
+   const unloaded=s.un&&(s.un===150||id==='20001')
+   const latest=entries=>entries.findLast(e=>detailIds(e.request).includes(id))
+   const sap=latest(s.sapRows),wms=latest(s.wmsRows)
+   const doc=taskResult(sap,id)
+   const posted=doc?.status==='S'?stacked(doc.materialDocument,doc.year+' / '+doc.documentItem+' · '+doc.batch):
+     sap?statusCell(sap,id):'—'
+   return [g.item,lines[0].material,s.job?link.jobLineId:'—',s.job?id:'—',
+     unloaded?stacked(lines[0].lotRcvLineId,lines.map(x=>x.lotDetailId).join(' · ')):'—',
+     stacked(g.quantity+' PC',unloaded&&lines.length>1?lines.map(x=>Number(x.quantity)).join(' + '):''),
+     posted,wms?statusCell(wms,id):'—']
+ })
+ $('grid').innerHTML=table([tr("ASN 行"),tr("物料"),'Job Line ID','Job Detail ID',tr("Lot 收货行 / 明细"),tr("计划数量"),'SAP Material Document',tr("WMS 回写")],rows)
+ $('advice').innerHTML='<div class="sub">'+(s.un?tr("任务 20001 的两个包装合计 60 + 40 = 100 PC，成功后共用一张物料凭证。"):tr("每个成功的 Job Detail ID 对应一张 SAP 物料凭证。"))+'</div>'
+}
+
+function table(head,rows){return '<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+// 表头和键值使用同一标记，表示查重依据。明细行允许重复展示同一个请求键。
+function planViews(){return [
+ [tr("01　任务号防重"),tr("Job Detail ID 直接用作收货键。每条卸货任务只收一次。")],
+ [tr("02　只查请求键"),tr("SAP 只检查 ACCEPT_KEY。Job Detail ID 用于关联凭证，换号后不参与查重。")],
+ [tr("03　同步与异步"),tr("查重规则沿用 04。按任务比较同步和异步回写时点，202 只表示受理。")],
+ [tr("04　在 02 基础上增加业务查重"),tr("先查请求号，再按站点、交货单、ASN 行、动作查已过账记录。任一命中都不会重复执行。")]
+]}
+function statusName(status){
+ return {SUBMITTED:tr("已保存"),ACCEPTED:tr("202 已受理"),PROCESSING:tr("处理中"),UNKNOWN:tr("结果未知"),WAIT_SAP:tr("待 SAP 修复"),SUCCESS:tr("成功"),FAILED:tr("失败"),WAIT_ACK:tr("待回执")}[status]||status
+}
+function stateLabel(status){
+ const tone=['SUCCESS','S'].includes(status)?'ok':['UNKNOWN','WAIT_SAP','FAILED','E'].includes(status)?'warning':''
+ return '<span class="pill '+tone+'">'+(statusName(status)||status)+'</span>'
+}
+function statusCell(entry,jobDetailId){
+ if(!entry)return tr("未收到")
+ const line=taskResult(entry,jobDetailId)
+ if(!line)return stateLabel(entry.status)
+ if(line.status==='E')return stacked(stateLabel('FAILED'),line.messages[0]?.code)
+ return stacked(stateLabel('SUCCESS'),line.materialDocument)
+}
+function linkedEntry(rows,source){
+ return rows.find(e=>e.request.acceptKey===source.request.acceptKey&&e.run===source.run)
+}
+function keyHeader(kind,label,fields){
+ return '<span class="fieldTag '+kind+'">KEY</span> '+label+'<small>'+fields+'</small>'
+}
+function keyValue(kind,value,note){
+ return '<span class="keyValue '+kind+'">'+value+'</span>'+(note?'<small>'+note+'</small>':'')
+}
+function requestNote(e){
+ if(businessHint($('scene').value))return tr("过账日期 ")+e.request.postingDate+(e.request.previousKey?tr(" · 原号 ")+e.request.previousKey:'')
+ if(mode===0&&e.run>1)return tr("第 ")+e.run+tr(" 次执行")
+ return ''
+}
+function overviewData(s){
+ if(!s.wmsRows.length){
+   const job=s.job?F.aa.jobId:'—'
+   return {heads:[keyHeader('req',tr("IN01 下发键"),mode===0?tr("交货单 / 版本"):'ACCEPT_KEY'),tr("交货单 / ASN"),tr("SAP 下发状态"),tr("WMS 建单状态")],
+    rows:[[s.rel?keyValue('req',s.release):tr("尚未下发"),F.a.delivery+' / '+F.a.asnNo,
+      s.link?tr("已确认 Job ")+job:s.rel?stateLabel(s.releaseState):tr("待下发"),
+      s.job?tr("已建 Job ")+job:s.relW?tr("已接收"):tr("未收到")]]}
+ }
+ const dual=!!s.applied
+ const heads=mode===0?[keyHeader('biz',tr("业务键"),'Job Detail ID'),tr("ASN 行")]:[keyHeader('req',tr("请求键 · Request Key"),'ACCEPT_KEY')]
+ if(dual)heads.push(keyHeader('biz',tr("业务键 · Business Key"),tr("站点 / 交货单 / ASN 行 / 动作")))
+ if(mode!==0)heads.push(tr("Job Detail ID<small>关联凭证</small>"))
+ heads.push(tr("数量"),'SAP Material Document',...mode===2?[tr("WMS · 同步"),tr("WMS · 异步")]:[tr("WMS 回写")])
+ const rows=[]
+ function addRow(p,g,e,probe){
+   const id=g.jobDetailId
+   const prior=probe?.matches?.find(x=>x.businessKey===g.businessKey)
+   const note=probe?tr("<span class=\"tryLabel\">换号尝试")+(probe.requestHit===false?tr(" · 未命中"):'')+'</span>':requestNote(e)
+   const row=[keyValue(mode===0?'biz':'req',p.acceptKey,note)]
+   if(dual){
+     let detail=''
+     if(prior)detail=tr("<b class=\"match\">已命中</b> 原请求 ")+prior.acceptKey
+     else if(probe)detail=probe.requestHit===false?tr("待查业务键"):''
+     else if(s.applied.some(x=>x.acceptKey===p.acceptKey&&x.businessKey===g.businessKey))detail=tr("已登记")
+     else if(linkedEntry(s.sapRows,e))detail=tr("未登记")
+     row.push(keyValue('biz',g.businessKey,detail))
+   }
+   row.push(mode===0?g.item:id,g.quantity+' PC')
+   if(probe){
+     const action=prior?stacked(tr("<strong>已拦截 · 新增 0 PC</strong>"),tr("原凭证 ")+prior.materialDocument):
+       probe.decision?tr("无法识别重复 · 暂停"):tr("核对中")
+     const noWrite=probe.decision?tr("无新增回写"):tr("等待判断")
+     row.push(action,noWrite)
+     if(mode===2)row.push(noWrite)
+   }else{
+     row.push(statusCell(linkedEntry(s.sapRows,e),id),statusCell(e,id))
+     if(mode===2)row.push(statusCell(linkedEntry(runs[1][pos].wmsRows,e),id))
+   }
+   rows.push(row)
+ }
+ for(const e of s.wmsRows)for(const g of groupsOf(e.request))addRow(e.request,g,e)
+ if(s.probe)for(const g of s.probe.groups)addRow(s.probe.request,g,null,s.probe)
+ return {heads,rows}
+}
+function keySummary(s){
+ if(!s.wmsRows.length)return tr("IN01 · 交货下发")
+ const count=new Set(s.sapRows.map(x=>x.request.acceptKey)).size
+ if(mode===0)return tr("SAP 已登记任务键")+' <b>'+count+'</b>'
+ const biz=s.applied?tr("已过账业务键")+' <b>'+s.applied.length+'</b>':tr("未启用业务键检查")
+ return tr("SAP 已登记请求键")+' <b>'+count+'</b> · '+biz
+}
+function renderOverview(s){
+ const [name,rule]=planViews()[mode]
+ const {heads,rows}=overviewData(s)
+ const before=!s.wmsRows.length
+ const jump=before?'<button class="smallbtn" onclick="jumpToWriteback()">'+tr("查看收货键值 →")+'</button>':''
+ const business=businessHint($('scene').value)
+ const comparable=mode===1||mode===3
+ const compare=!business&&comparable&&!s.probe?.decision?tr("<button class=\"smallbtn\" onclick=\"compareAt()\">验证换号重提 →</button>"):''
+ const toggle=comparable?'<button id="swapPlan" class="smallbtn" onclick="selectPlan('+(mode===1?3:1)+')">'+(mode===1?tr("同一步看 04 · 开启业务查重"):tr("同一步看 02 · 只查请求号"))+'</button>':''
+ let note=business||rule
+ if(s.probe?.decision)note=mode===1?tr("K202 未命中请求表。02 到此结束，无法识别同一笔收货。切换 04 可看第二次检查。"):
+   tr("K202 未命中请求表，但业务键仍命中 K201 的原凭证。SAP 拦截重复收货，新增 0 PC。")
+ else if(before)note+=tr("　当前尚未 Upload。")
+ else if(s.probe)note=s.desc
+ const total=tr("SAP 已过账 <b>")+s.sq+tr(" PC</b>　·　WMS 已确认 <b>")+s.wq+' PC</b>'
+ const area=$('overview')
+ area.innerHTML='<div class="between"><h3>'+name+'</h3><div class="flex">'+jump+compare+toggle+'</div></div>'+
+   '<p>'+note+'</p><div class="table">'+table(heads,rows)+'</div><div class="between totals"><span>'+
+   keySummary(s)+'</span><span>'+total+'</span></div>'
+ const t=area.querySelector('table')
+ for(const th of t.tHead.rows[0].cells){
+   const flag=th.querySelector('.fieldTag')
+   const kind=flag?.classList.contains('biz')?'biz':'req'
+   const label=Array.from(th.childNodes).filter(x=>x.nodeName!=='SMALL').map(x=>x.textContent).join('')
+   if(flag)th.className='keyCol '+kind
+   for(const row of t.tBodies[0].rows){
+     const cell=row.cells[th.cellIndex]
+     cell.dataset.label=label
+     cell.className=th.className
+     if(cell.querySelector('.tryLabel'))row.className='attemptRow'
+   }
+ }
+}
+// Technical 只投影指定副本当前快照中的数据。
+const stacked=(main,sub)=>main+(sub?'<small>'+sub+'</small>':'')
+function field(name,role=tr("行键"),kind='rowKey'){
+ return name+'<small><span class="fieldTag '+kind+'">'+role+'</span></small>'
+}
+const acceptField=()=>mode===0?field('ACCEPT_KEY',tr("KEY · 任务号"),'biz'):field('ACCEPT_KEY',tr("KEY · 请求号"),'req')
+function dataTable(name,label,heads,rows){
+ return '<section class="dataset"><div class="between"><h4>'+name+'</h4><span>'+label+' · '+rows.length+tr(" 行</span></div>")+
+   '<div class="table">'+table(heads,rows)+'</div>'+(!rows.length?tr("<div class=\"empty\">当前步骤暂无记录</div>"):'')+'</section>'
+}
+function headerRows(entries){
+ return entries.map(({request:p,status,result,run})=>{
+   const error=result?.items.find(x=>x.status==='E')?.messages[0].code
+   return [stacked(p.acceptKey,'#'+run+' · '+detailIds(p).join(lang==='zh'?'、':', ')),p.previousKey||'—',p.postingDate,stacked(badge(status),error)]
+ })
+}
+function itemRows(entries){
+ return entries.flatMap(({request:p,run,result})=>p.items.map(item=>{
+   const line=result?.items.find(x=>x.rowId===item.rowId)
+   return [stacked(p.acceptKey,'#'+run+' · '+item.item),stacked(item.rowId,item.jobDetailId+' / '+item.lotDetailId),
+     Number(item.quantity),line?.status||'—',line?.materialDocument?stacked(line.materialDocument,line.year+' / '+line.documentItem):line?.messages[0]?.code||'—']
+ }))
+}
+function receipts(entries){
+ return successfulGroups(entries).map(g=>[g.jobDetailId,g.materialDocument,g.year,g.documentItem,
+   F.b.items.find(x=>x.jobDetailId===g.jobDetailId).material,g.batch,g.quantity])
+}
+function requestTables(prefix,entries){
+ return dataTable(prefix+'GR_REQUEST',tr("收货请求"),
+   [acceptField()+tr("<small>执行序号 · Job Detail ID</small>"),field('PREVIOUS_KEY',tr("关联"),'linkKey'),'POSTING_DATE','STATUS'],headerRows(entries))+
+   dataTable(prefix+'GR_ITEM',tr("分配与结果"),
+   [field('ACCEPT_KEY',tr("行键 1/2"))+tr("<small>执行序号 · ASN 行</small>"),field('ROW_ID',tr("行键 2/2"))+'<small>JOB_DETAIL_ID / LOT_DETAIL_ID</small>','PC','S/E',tr("MBLNR / 错误<small>MJAHR / ZEILE</small>")],itemRows(entries))
+}
+function renderTechnical(){
+ const s=runs[mode===2?copyIndex:0][pos]
+ renderOverview(runs[0][pos])
+ $('copies').hidden=mode!==2
+ $('syncCopy').setAttribute('aria-pressed',copyIndex===0)
+ $('asyncCopy').setAttribute('aria-pressed',copyIndex===1)
+ $('applied').hidden=!s.applied
+ $('applied').innerHTML=s.applied?dataTable('SAP · ZAK_GR_APPLIED',tr("业务防重 · 仅登记已过账组"),
+   [field('SITE / DELIVERY / ITEM / ACTION',tr("KEY · 业务键"),'biz'),field(tr("原 ACCEPT_KEY"),tr("关联"),'linkKey'),'JOB_DETAIL_ID','MBLNR','PC','MJAHR','ZEILE',tr("本次换号检查")],
+   s.applied.map(g=>[g.businessKey,g.acceptKey,g.jobDetailId,g.materialDocument,g.quantity,g.year,g.documentItem,
+     s.probe?.matches?.some(x=>x.businessKey===g.businessKey)?badge(tr("命中 · ALREADY_APPLIED")):'—'])):''
+ const sap=dataTable('ZAK_RELEASE',tr("交货下发"),[field('ACCEPT_KEY',tr("KEY · 下发"),'req'),'DELIVERY','VER','STATUS','JOB_HEADER_ID'],
+   s.rel?[[s.release,F.a.delivery,F.a.version,badge(s.releaseState),s.link?F.aa.jobId:'—']]:[])+
+   dataTable('INBOUND_ITEM',tr("入库交货 · 模拟视图"),['PO / ITEM',field('DELIVERY',tr("行键 1/2")),'ASN_NO',field('ITEM',tr("行键 2/2")),tr("物料"),tr("计划 PC")],
+    F.a.items.map(x=>[x.po+' / '+x.poItem,F.a.delivery,F.a.asnNo,x.item,x.material,Number(x.quantity)]))+
+   dataTable('GR_DOCUMENT',tr("任务与物料凭证 · 模拟视图"),[field('JOB_DETAIL_ID',tr("关联"),'linkKey'),field('MBLNR',tr("行键 1/3")),field('MJAHR',tr("行键 2/3")),field('ZEILE',tr("行键 3/3")),tr("物料"),'CHARG','PC'],receipts(s.sapRows))
+ const wh=dataTable('AK_RELEASE',tr("交货接收"),[field('ACCEPT_KEY',tr("KEY · 下发"),'req'),'ASN_NO','STATUS','JOB_HEADER_ID'],
+    s.relW?[[s.release,F.a.asnNo,badge(s.job?'SUCCESS':'RECEIVED'),s.job?F.aa.jobId:'—']]:[])+
+   dataTable('XXCT_RCV_JOB_VIEW',tr("任务与下发号关联"),[field('IN01 KEY',tr("关联"),'linkKey'),'JOB_HEADER_ID','JOB_LINE_ID',field('JOB_DETAIL_ID')],
+    s.job?F.aa.items.map(x=>[s.release,F.aa.jobId,x.jobLineId,x.jobDetailId]):[])+
+   dataTable('WMT_RCV_LOTS_H_INTERFACE × WMT_RCV_LOTS_L_INTERFACE',tr("收货行与包装"),
+    [field('JOB_DETAIL_ID',tr("关联"),'linkKey'),field('LOT_RCV_LINE_ID',tr("行键 1/2")),field('LOT_DETAIL_ID',tr("行键 2/2")),tr("收货区"),'PC'],
+    F.b.items.filter(x=>s.un>=(x.jobDetailId==='20001'?100:150)).map(x=>[x.jobDetailId,x.lotRcvLineId,x.lotDetailId,x.subinventory,Number(x.quantity)]))
+ const card=(name,state,desc,n,content)=>'<article><div class="between"><h3>'+name+'　'+badge(state)+'</h3><b>'+desc+' '+n+' PC</b></div>'+content+'</article>'
+ const ordered=(gr,release)=>s.wmsRows.length?gr+release:release+gr
+ $('dbTables').innerHTML=card('SAP',s.sap,tr("已过账"),s.sq,ordered(requestTables('ZAK_',s.sapRows),sap))+
+   card('WMS',s.wh,tr("已确认"),s.wq,ordered(requestTables('AK_',s.wmsRows),wh))
+ $('traces').innerHTML=dataTable('TRACE_LOG',tr("传输尝试"),[field('TRACE_ID'),tr("接口 / 方法"),field('ACCEPT_KEY',tr("关联"),'linkKey'),tr("事件")],
+   s.attempts.map(x=>[x.id,x.method,x.key,x.event]))
+ paintRefs($('technical'))
+ refreshFocus()
+}
+
+let view='flow',copyIndex=0,fault=-1
+function mountTechnical(){
+ $('technical').innerHTML='<section id="overview" class="panel"></section><details id="sources"><summary>'+tr('SAP / WMS 原始模拟表')+'</summary><p class="sub">'+tr('KEY 用于防重，行键用于定位表内记录，关联用于回查其他记录。带序号的行键须合并使用。标记仅描述本演示。')+'</p><div id="copies" hidden>'+tr('明细副本')+'　<button class="smallbtn" id="syncCopy">'+tr('同步副本')+'</button> <button class="smallbtn" id="asyncCopy">'+tr('异步副本')+'</button></div><div id="applied" class="panel"></div><div id="dbTables"></div></details><details><summary>'+tr('传输记录 · TRACE_LOG')+'</summary><div id="traces"></div></details>'
+ $('syncCopy').onclick=()=>{copyIndex=0;renderTechnical()}
+ $('asyncCopy').onclick=()=>{copyIndex=1;renderTechnical()}
+}
+function renderModes(){
+ $('modes').innerHTML=modeTabs().map(([a,b,c],j)=>'<button class="choice" aria-pressed="'+(mode===j)+'" onclick="selectPlan('+j+')"><i>'+a+'</i><b>'+b+'</b><span>'+c+'</span></button>').join('')
+}
+function choose(i){
+ mode=i
+ renderModes()
+ restart()
+}
+function jumpToWriteback(){go(runs[0].findIndex(x=>x.action===tr("回写结果")))}
+function selectPlan(i){
+ const step=(mode===1&&i===3)||(mode===3&&i===1)?pos:0
+ choose(i)
+ if(step)go(Math.min(step,runs[0].length-1))
+}
+function restart(){
+ focusKey=''
+ const sc=$('scene').value,ack=sc==='ack'
+ $('scope').value=priorScope
+ $('sync').disabled=mode===2||ack
+ $('sync').value=mode===2?'both':ack?'async':lastSync
+ copyIndex=mode===2&&ack?1:0
+ const all=$('scope').value==='both'
+ $('hint').textContent=businessHint(sc)||(ack?tr("202 回执丢失仅影响异步端。 "):'')+
+  [tr("01 · 假设每条卸货任务只收一次。")+(all?tr("两条任务分开发送，页面显示两份请求。"):tr("业务 Key 取 20001。")),
+   tr("02 · 一次逻辑提交一个流水号。点击“换号对照”可查看保护范围。"),
+   tr("03 · 固定推荐方案，按相同业务步骤对照两种反馈。两组库存互不影响。"),
+   tr("04 · SAP 按站点、交货单、ASN 行和 GR 登记成功组。每个 ASN 行仅完整收一次。")][mode]
+ runs=(mode===2?[false,true]:[$('sync').value==='async']).map(t=>build(t,sc,all))
+ fault=runs[0].findIndex((_,i)=>runs.some(r=>r[i].warn))
+ go(0)
+}
+$('jump').onclick=()=>go(fault)
+$('switchPlan').onclick=()=>{choose(3);go(runs[0].findIndex(x=>x.action===tr("保存改单")))}
+function businessHint(sc){
+ if(sc==='sapFix')return tr("单据正确。SAP 补齐库位映射，继续处理原 Key。WMS 不改单、不重发。")
+ if(sc==='correct')return mode===0?tr("WMS 需要修改过账日期。任务号固定，需先约定改单规则。"):tr("WMS 需要修改过账日期。确认原单未过账后，以新 Key 关联原单。")
+ return ''
+}
+
+function go(n){
+ pos=n;let log=runs[0],s=log[pos],total=log.length
+ $('rail').innerHTML=log.map((v,i)=>'<button aria-label="'+v.action+'" title="'+v.action+'" onclick="go('+i+')" class="'+(i===pos?'current':i<pos?'past':'')+'">'+String(i+1).padStart(2,'0')+'</button>').join('')
+ $('title').textContent=s.title;$('counter').textContent=(1+pos)+' / '+total;$('desc').textContent=s.desc
+ $('prev').disabled=!pos;$('end').disabled=pos===total-1;$('next').textContent=pos===total-1?tr("重新演示 ↺"):log[pos+1].action+' →'
+ $('jump').disabled=fault<0||fault===pos
+ $('switchPlan').hidden=!(mode===0&&$('scene').value==='correct'&&pos===total-1)
+ if(view==='tech')renderTechnical()
+ $('board').className=mode===2?'double':'';$('board').innerHTML=runs.map(r=>lane(r[pos])).join('')
+ $('totals').textContent=tr("SAP 已收 ")+s.sq+tr(" PC　·　WMS 确认 ")+s.wq+tr(" PC　·　SAP 待收 ")+(150-s.sq)+' PC'
+ renderDocumentGrid(s)
+ $('packet').className=mode===2?'double':'';$('packet').innerHTML=''
+ for(let r of runs){let p=document.createElement('pre');p.textContent=(mode===2?(r[pos].async?tr("异步"):tr("同步"))+'\n':'')+JSON.stringify(r[pos].payload,null,2);$('packet').append(p)}
+ $('hist').innerHTML=table([tr("步骤"),tr("动作"),tr("方向"),'Trace','Acceptance Key',tr("SAP / WMS 确认量"),tr("WMS 状态")],log.slice(0,pos+1).map((x,i)=>['<button class="smallbtn" aria-pressed="'+(i===pos)+'" onclick="go('+i+')">'+(i+1)+'</button>',x.action,mode===2&&runs[1][i].dir!==x.dir?x.dir+' / '+runs[1][i].dir:x.dir,mode===2&&runs[1][i].trace!==x.trace?x.trace+' | '+runs[1][i].trace:x.trace,'<code>'+ (x.ak.join('<br>')||'—')+'</code>',x.sq+' / '+x.wq+' PC',runs.map(r=>(mode===2?(r[i].async?tr("异步 "):tr("同步 ")):'')+badge(r[i].wh)).join(' ')]))
+ decorate(s)
+}
+$('scene').onchange=restart;$('scope').onchange=()=>{priorScope=$('scope').value;restart()};$('sync').onchange=()=>{lastSync=$('sync').value;restart()};$('reset').onclick=()=>go(0);$('next').onclick=()=>go((pos+1)%runs[0].length);$('end').onclick=()=>go(runs[0].length-1);$('prev').onclick=()=>go(Math.max(0,pos-1))
+function show(page){
+ if(page!==view)$('histBox').open=page==='flow'
+ view=page
+ $('technical').hidden=view!=='tech'
+ $('process').hidden=view==='tech'
+ $('flowTab').setAttribute('aria-pressed',page==='flow')
+ $('techTab').setAttribute('aria-pressed',page==='tech')
+ $('pageTitle').textContent=view==='tech'?tr("Technical · SAP 与 WMS 数据表"):tr("Acceptance Key 在入库时如何工作？")
+ $('intro').textContent=view==='tech'?tr("按当前步骤对照两端的模拟记录。点击编号可追踪同一单据。"):tr("SAP 下发 ASN，WMS 完成卸货后提交收货。选择一种解释，观察同一批货的请求号、凭证和库存如何变化。")
+ if(page==='tech')renderTechnical()
+ if(page==='flow')refreshFocus()
+ window.scrollTo(0,0)
+}
+function applyChrome(){
+ document.documentElement.lang=lang==='zh'?'zh-CN':'en'
+ document.title=tr("Acceptance Key · 入库交互演示")
+ $('nav').setAttribute('aria-label',tr("页面"))
+ $('rail').setAttribute('aria-label',tr("步骤"))
+ $('flowTab').textContent=tr("流程演示")
+ $('techTab').textContent=tr("Technical 数据表")
+ $('langBtn').textContent=lang==='zh'?'EN':String.fromCharCode(20013,25991)
+ $('langBtn').setAttribute('aria-label',tr("切换语言"))
+ $('badge').textContent=tr("离线模拟　·　HK　/　101 GR")
+ $('lblScene').textContent=tr("情景")
+ $('grpNormal').label=tr("常规流程")
+ $('grpTech').label=tr("Exception · 技术异常")
+ $('grpBiz').label=tr("Exception · 业务异常")
+ const sceneText={normal:tr("正常收货"),click:tr("重复点击 Upload"),drop:tr("网络丢包 · 请求未送达"),ack:tr("异步 202 回执丢失"),hang:tr("系统未响应 · SAP 处理中"),lost:tr("过账后结果丢失"),asn:tr("建单回执丢失"),correct:tr("修改单据信息"),sapFix:tr("仅调整 SAP · 单据不变"),new:tr("防重对照 · 换号重提")}
+ for(const [value,label] of Object.entries(sceneText))$('scene').querySelector('option[value="'+value+'"]').textContent=label
+ $('lblScope').textContent=tr("范围")
+ $('scope').querySelector('option[value="one"]').textContent=tr("PC · 仅 20001")
+ $('scope').querySelector('option[value="both"]').textContent=tr("PDA · 两条明细")
+ $('lblSync').textContent=tr("返回")
+ $('sync').querySelector('option[value="sync"]').textContent=tr("同步等待")
+ $('sync').querySelector('option[value="async"]').textContent=tr("异步受理")
+ $('sync').querySelector('option[value="both"]').textContent=tr("同步 / 异步对照")
+ $('jump').textContent=tr("定位异常")
+ $('reset').textContent=tr("↺　重置进度")
+ $('prev').textContent=tr("上一步")
+ $('end').textContent=tr("看结果")
+ $('switchPlan').textContent=tr("切换 04 看改单")
+ $('legendTitle').textContent=tr("单据追踪")
+ $('clearFocus').textContent=tr("取消聚焦 ×")
+ $('gridTitle').textContent=tr("收货明细与凭证关联")
+ $('payloadTitle').textContent=tr("查看当前事件报文　/　JSON")
+ $('histTitle').textContent=tr("追踪记录　/　点击序号回看")
+ $('foot').textContent=tr("虚构数据 · 仅演示，不连接生产系统。模式 03 的两个画面为同一案例的独立副本。成功收货指 SAP 已完成 GR，未包含后续上架移库。")
+ $('pageTitle').textContent=view==='tech'?tr("Technical · SAP 与 WMS 数据表"):tr("Acceptance Key 在入库时如何工作？")
+ $('intro').textContent=view==='tech'?tr("按当前步骤对照两端的模拟记录。点击编号可追踪同一单据。"):tr("SAP 下发 ASN，WMS 完成卸货后提交收货。选择一种解释，观察同一批货的请求号、凭证和库存如何变化。")
+ mountTechnical()
+}
+function setLanguage(next){
+ if(next===lang)return
+ lang=next
+ try{localStorage.setItem('ak-lang',lang)}catch(e){}
+ const step=pos
+ applyChrome()
+ renderModes()
+ restart()
+ if(step)go(Math.min(step,runs[0].length-1))
+}
+$('flowTab').onclick=()=>show('flow')
+$('techTab').onclick=()=>show('tech')
+$('langBtn').onclick=()=>setLanguage(lang==='zh'?'en':'zh')
+applyChrome()
+choose(0)
+</script></html>
